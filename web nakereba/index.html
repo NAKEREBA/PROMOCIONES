@@ -1,0 +1,5127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+  <title>NAKEREBA NARIMASEN TSUKURIMASU PEDIDO SUSHI</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+    
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    
+    input, select, textarea {
+      -webkit-user-select: auto;
+      user-select: auto;
+    }
+    
+    body {
+      margin: 0; 
+      padding: 10px; 
+      font-family: 'Press Start 2P', cursive;
+      background: linear-gradient(to bottom, #87CEEB 0%, #98D8E8 50%, #B0E0E6 100%);
+      color: #fff;
+      display: flex; 
+      justify-content: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      touch-action: manipulation;
+    }
+    
+    /* Animated clouds background */
+    .sky {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      overflow: hidden;
+    }
+    
+    .cloud {
+      position: absolute;
+      background: white;
+      border-radius: 100px;
+      opacity: 0.8;
+    }
+    
+    .cloud::before,
+    .cloud::after {
+      content: '';
+      position: absolute;
+      background: white;
+      border-radius: 100px;
+    }
+    
+    .cloud1 {
+      width: 100px;
+      height: 40px;
+      top: 20%;
+      animation: float 30s infinite;
+    }
+    
+    .cloud1::before {
+      width: 50px;
+      height: 50px;
+      top: -25px;
+      left: 10px;
+    }
+    
+    .cloud1::after {
+      width: 60px;
+      height: 40px;
+      top: -15px;
+      right: 10px;
+    }
+    
+    .cloud2 {
+      width: 80px;
+      height: 35px;
+      top: 40%;
+      animation: float 25s infinite;
+      animation-delay: -5s;
+    }
+    
+    .cloud2::before {
+      width: 40px;
+      height: 40px;
+      top: -20px;
+      left: 15px;
+    }
+    
+    .cloud2::after {
+      width: 50px;
+      height: 35px;
+      top: -10px;
+      right: 15px;
+    }
+    
+    .cloud3 {
+      width: 120px;
+      height: 45px;
+      top: 60%;
+      animation: float 35s infinite;
+      animation-delay: -10s;
+    }
+    
+    .cloud3::before {
+      width: 60px;
+      height: 60px;
+      top: -30px;
+      left: 20px;
+    }
+    
+    .cloud3::after {
+      width: 70px;
+      height: 45px;
+      top: -20px;
+      right: 20px;
+    }
+    
+    .cloud4 {
+      width: 90px;
+      height: 38px;
+      top: 80%;
+      animation: float 28s infinite;
+      animation-delay: -15s;
+    }
+    
+    .cloud4::before {
+      width: 45px;
+      height: 45px;
+      top: -22px;
+      left: 12px;
+    }
+    
+    .cloud4::after {
+      width: 55px;
+      height: 38px;
+      top: -12px;
+      right: 12px;
+    }
+    
+    .cloud5 {
+      width: 110px;
+      height: 42px;
+      top: 10%;
+      animation: float 32s infinite;
+      animation-delay: -20s;
+    }
+    
+    .cloud5::before {
+      width: 55px;
+      height: 55px;
+      top: -27px;
+      left: 18px;
+    }
+    
+    .cloud5::after {
+      width: 65px;
+      height: 42px;
+      top: -17px;
+      right: 18px;
+    }
+    
+    @keyframes float {
+      0% {
+        transform: translateX(-200px);
+      }
+      100% {
+        transform: translateX(calc(100vw + 200px));
+      }
+    }
+    
+    /* Pixelated sun */
+    .sun {
+      position: fixed;
+      top: 50px;
+      right: 100px;
+      width: 80px;
+      height: 80px;
+      background: #FFD700;
+      border-radius: 8px;
+      box-shadow: 
+        0 0 0 8px #FFD700,
+        0 0 0 16px #FFA500,
+        0 0 40px #FFD700;
+      z-index: -1;
+      animation: pulse 4s ease-in-out infinite;
+    }
+    
+    @keyframes pulse {
+      0%, 100% {
+        box-shadow: 
+          0 0 0 8px #FFD700,
+          0 0 0 16px #FFA500,
+          0 0 40px #FFD700;
+      }
+      50% {
+        box-shadow: 
+          0 0 0 8px #FFD700,
+          0 0 0 16px #FFA500,
+          0 0 60px #FFD700;
+      }
+    }
+    
+    .container {
+      max-width: 1000px; 
+      width: 100%;
+      background: rgba(42, 26, 78, 0.95); 
+      padding: 15px; 
+      border-radius: 12px;
+      box-shadow: 
+        0 0 0 4px #1a0a2e,
+        0 0 0 8px #0a0517,
+        0 10px 20px rgba(0,0,0,0.5),
+        inset 0 1px 0 rgba(255,255,255,0.2);
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(5px);
+    }
+    
+    .container::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 8px;
+      background: repeating-linear-gradient(
+        90deg,
+        #ff3d00,
+        #ff3d00 10px,
+        #ffab00 10px,
+        #ffab00 20px
+      );
+    }
+
+    /* NUEVO: Indicador de Pasos */
+    .step-indicator {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 20px;
+      gap: 10px;
+    }
+
+    .step {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      border: 2px solid #ff3d00;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .step.active {
+      background: #ff3d00;
+      box-shadow: 0 0 10px #ff3d00;
+      transform: scale(1.1);
+    }
+
+    .step.completed {
+      background: #4caf50;
+      border-color: #4caf50;
+    }
+    
+    h1, h2 {
+      text-align: center; 
+      color: #ffeb3b;
+      text-shadow: 3px 3px 0 #ff3d00;
+      margin-bottom: 20px;
+    }
+    
+    h1 {
+      font-size: 16px;
+      line-height: 1.3;
+      cursor: pointer; /* Para el acceso a admin */
+    }
+    
+    h2 {
+      font-size: 14px;
+      margin-top: 30px; 
+      margin-bottom: 15px;
+    }
+    
+    .pixel-border {
+      border: 4px solid #ff3d00;
+      border-radius: 0;
+      position: relative;
+      margin-bottom: 20px;
+      padding: 15px;
+      background: rgba(26, 10, 46, 0.9);
+      box-shadow: 
+        0 0 0 4px #0a0517,
+        0 5px 10px rgba(0,0,0,0.5);
+    }
+    
+    .pixel-border::before {
+      content: "";
+      position: absolute;
+      top: -4px;
+      left: -4px;
+      right: -4px;
+      bottom: -4px;
+      background: linear-gradient(45deg, #ff3d00, #ffab00);
+      z-index: -1;
+    }
+    
+    .promo-selection {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      gap: 15px;
+    }
+    
+    .promo-card {
+      flex: 1;
+      background: rgba(26, 10, 46, 0.9);
+      border: 4px solid #ff3d00;
+      padding: 15px;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-align: center;
+      position: relative;
+      min-height: 200px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    
+    .promo-card:hover, .promo-card:active {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 15px rgba(0,0,0,0.5);
+    }
+    
+    .promo-card.selected {
+      background: rgba(42, 26, 78, 0.95);
+      border-color: #ffeb3b;
+      box-shadow: 0 0 15px #ffeb3b;
+    }
+    
+    .promo-card h3 {
+      color: #ffeb3b;
+      font-size: 14px;
+      margin-top: 0;
+      margin-bottom: 10px;
+    }
+    
+    .promo-card p {
+      font-size: 9px;
+      line-height: 1.4;
+      margin: 5px 0;
+    }
+    
+    .promo-card .price {
+      color: #4caf50;
+      font-size: 16px;
+      margin: 10px 0;
+    }
+    
+    .section {
+      margin-bottom: 20px;
+      border-bottom: 4px dotted #ff3d00;
+      padding-bottom: 15px;
+      /* NUEVO: Ocultar secciones por defecto */
+      opacity: 0.4;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .section.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    label {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 6px;
+      font-size: 10px;
+      color: #ffeb3b;
+    }
+
+    select, input[type="text"], input[type="number"], input[type="password"] {
+      width: 100%;
+      padding: 12px;
+      font-size: 12px;
+      font-family: 'Press Start 2P', cursive;
+      border: 4px solid #ff3d00;
+      border-radius: 0;
+      background: rgba(26, 10, 46, 0.8);
+      color: #fff;
+      transition: all 0.3s;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    
+    select:focus, input[type="text"]:focus, input[type="number"]:focus, input[type="password"]:focus {
+      outline: none; 
+      border-color: #ffeb3b;
+      box-shadow: 0 0 10px #ffeb3b;
+      background: rgba(42, 26, 78, 0.9);
+    }
+
+    /* Grid for configurations */
+    .configs-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      margin-top: 10px;
+    }
+    
+    .config-card {
+      border: 4px solid #ff3d00;
+      background: rgba(26, 10, 46, 0.9);
+      padding: 15px;
+      box-shadow: 
+        0 0 0 4px #0a0517,
+        0 5px 10px rgba(0,0,0,0.5);
+      position: relative;
+    }
+    
+    .config-card::before {
+      content: "";
+      position: absolute;
+      top: -4px;
+      left: -4px;
+      right: -4px;
+      bottom: -4px;
+      background: linear-gradient(45deg, #ff3d00, #ffab00);
+      z-index: -1;
+    }
+    
+    .config-card h3 {
+      margin-top: 0;
+      color: #ffeb3b;
+      margin-bottom: 10px;
+      font-size: 12px;
+      text-align: center;
+      text-shadow: 2px 2px 0 #ff3d00;
+    }
+
+    .option-group {
+      margin-bottom: 15px;
+    }
+    
+    .option-group-label {
+      font-weight: 600;
+      margin-bottom: 10px;
+      font-size: 10px;
+      color: #ffeb3b;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    
+    .info-icon {
+      width: 16px;
+      height: 16px;
+      background: #ffeb3b;
+      color: #1a0a2e;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      cursor: help;
+      margin-left: 5px;
+    }
+    
+    .ingredient-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    
+    .ingredient-option {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      transition: all 0.3s;
+      padding: 5px;
+      border-radius: 8px;
+      touch-action: manipulation;
+    }
+    
+    .ingredient-option:hover, .ingredient-option:active {
+      background: rgba(255, 235, 59, 0.1);
+    }
+    
+    .ingredient-option img {
+      width: 50px; 
+      height: 50px;
+      object-fit: contain;
+      border: 3px solid transparent;
+      border-radius: 6px;
+      background: rgba(42, 26, 78, 0.8);
+      transition: all 0.3s;
+      touch-action: manipulation;
+    }
+    
+    .ingredient-option.selected img {
+      border-color: #ffeb3b;
+      box-shadow: 0 0 10px #ffeb3b;
+      transform: scale(1.1);
+    }
+    
+    .ingredient-option .ingredient-name {
+      font-size: 8px;
+      margin-top: 5px;
+      text-align: center;
+      color: #fff;
+      max-width: 80px;
+      word-wrap: break-word;
+    }
+    
+    .ingredient-option .ingredient-price {
+      font-size: 7px;
+      color: #4caf50;
+      margin-top: 2px;
+    }
+    
+    .error-message {
+      color: #ff3d00;
+      font-size: 9px;
+      margin-top: 4px;
+      text-shadow: 1px 1px 0 #000;
+    }
+
+    /* Button styles */
+    button {
+      background: #ff3d00;
+      border: none;
+      color: white;
+      padding: 15px 20px;
+      font-family: 'Press Start 2P', cursive;
+      font-size: 11px;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 15px;
+      width: 100%;
+      position: relative;
+      box-shadow: 
+        0 6px 0 #c41e00,
+        0 10px 10px rgba(0,0,0,0.5);
+      touch-action: manipulation;
+      min-height: 50px;
+    }
+    
+    button:active {
+      transform: translateY(4px);
+      box-shadow: 
+        0 2px 0 #c41e00,
+        0 5px 5px rgba(0,0,0,0.5);
+    }
+    
+    button:disabled {
+      background: #555;
+      cursor: not-allowed;
+      box-shadow: 
+        0 6px 0 #333,
+        0 10px 10px rgba(0,0,0,0.5);
+    }
+    
+    button:hover:not(:disabled) {
+      background: #ff5722;
+    }
+    
+    .whatsapp-btn {
+      background: #25d366;
+      box-shadow: 
+        0 6px 0 #128c7e,
+        0 10px 10px rgba(0,0,0,0.5);
+    }
+    
+    .whatsapp-btn:hover:not(:disabled) {
+      background: #128c7e;
+    }
+
+    .admin-btn {
+      background: #9c27b0;
+      box-shadow: 
+        0 6px 0 #6a1b9a,
+        0 10px 10px rgba(0,0,0,0.5);
+      font-size: 9px;
+      padding: 10px 15px;
+      min-height: 40px;
+    }
+    
+    .admin-btn:hover:not(:disabled) {
+      background: #7b1fa2;
+    }
+
+    .save-btn {
+      background: #4caf50;
+      box-shadow: 
+        0 6px 0 #388e3c,
+        0 10px 10px rgba(0,0,0,0.5);
+    }
+    
+    .save-btn:hover:not(:disabled) {
+      background: #45a049;
+    }
+
+    .toggle-btn {
+      background: #f44336;
+      box-shadow: 
+        0 6px 0 #d32f2f,
+        0 10px 10px rgba(0,0,0,0.5);
+      padding: 8px 12px;
+      font-size: 9px;
+      min-height: 35px;
+    }
+    
+    .toggle-btn.active {
+      background: #4caf50;
+      box-shadow: 
+        0 6px 0 #388e3c,
+        0 10px 10px rgba(0,0,0,0.5);
+    }
+    
+    .toggle-btn:hover:not(:disabled) {
+      background: #da190b;
+    }
+    
+    .toggle-btn.active:hover:not(:disabled) {
+      background: #45a049;
+    }
+
+    /* NUEVO: Botones de navegación */
+    .navigation-buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+      gap: 10px;
+    }
+    
+    .nav-btn {
+      flex: 1;
+      background: #2196F3;
+      box-shadow: 
+        0 6px 0 #0d47a1,
+        0 10px 10px rgba(0,0,0,0.5);
+      font-size: 10px;
+      padding: 12px 15px;
+      min-height: 45px;
+    }
+    
+    .nav-btn:hover:not(:disabled) {
+      background: #1976D2;
+    }
+    
+    .nav-btn:disabled {
+      background: #555;
+      cursor: not-allowed;
+    }
+    
+    .next-btn {
+      background: #4caf50;
+      box-shadow: 
+        0 6px 0 #2e7d32,
+        0 10px 10px rgba(0,0,0,0.5);
+    }
+    
+    .next-btn:hover:not(:disabled) {
+      background: #388e3c;
+    }
+
+    /* Hidden elements */
+    .hidden {
+      display: none;
+    }
+
+    /* Modal styles */
+    .modal {
+      position: fixed; 
+      top: 0; 
+      left: 0; 
+      right: 0; 
+      bottom: 0;
+      background: rgba(0,0,0,0.8);
+      display: flex; 
+      align-items: center; 
+      justify-content: center;
+      opacity: 0; 
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      z-index: 1000;
+      padding: 20px;
+    }
+    
+    .modal.show {
+      opacity: 1; 
+      pointer-events: auto;
+    }
+    
+    .modal-content {
+      background: rgba(42, 26, 78, 0.95); 
+      padding: 20px; 
+      border: 4px solid #ff3d00;
+      max-width: 500px; 
+      width: 100%;
+      text-align: center;
+      box-shadow: 
+        0 0 0 4px #0a0517,
+        0 10px 20px rgba(0,0,0,0.5);
+      position: relative;
+      backdrop-filter: blur(5px);
+    }
+    
+    .modal-content::before {
+      content: "";
+      position: absolute;
+      top: -4px;
+      left: -4px;
+      right: -4px;
+      bottom: -4px;
+      background: linear-gradient(45deg, #ff3d00, #ffab00);
+      z-index: -1;
+    }
+    
+    .modal-content h2 {
+      color: #ffeb3b;
+      font-size: 14px;
+      margin-top: 0;
+    }
+    
+    .modal-content p {
+      font-size: 11px;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+    
+    .modal-content button {
+      width: auto; 
+      margin-top: 20px;
+      padding: 12px 20px;
+    }
+    
+    /* 8-bit character decoration */
+    .character {
+      position: absolute;
+      width: 40px;
+      height: 60px;
+      bottom: 20px;
+      right: 20px;
+      background: #ff3d00;
+      border-radius: 10px 10px 0 0;
+      z-index: 10;
+    }
+    
+    .character::before {
+      content: "";
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      width: 8px;
+      height: 8px;
+      background: #fff;
+      border-radius: 50%;
+      box-shadow: 15px 0 0 #fff;
+    }
+    
+    .character::after {
+      content: "";
+      position: absolute;
+      bottom: 15px;
+      left: 12px;
+      width: 20px;
+      height: 8px;
+      background: #fff;
+      border-radius: 5px;
+    }
+    
+    /* Salsa selection styles */
+    .salsa-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    
+    .salsa-option {
+      background: rgba(26, 10, 46, 0.8);
+      border: 3px solid #ff3d00;
+      padding: 10px 12px;
+      font-size: 9px;
+      cursor: pointer;
+      transition: all 0.3s;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      touch-action: manipulation;
+      min-width: 80px;
+    }
+    
+    .salsa-option.selected {
+      background: #ff3d00;
+      color: #fff;
+      border-color: #ffeb3b;
+    }
+    
+    .salsa-option:hover, .salsa-option:active {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 5px rgba(0,0,0,0.5);
+    }
+    
+    .salsa-option .salsa-price {
+        font-size: 7px;
+        color: #4caf50;
+        margin-top: 2px;
+    }
+    
+    /* Nuevo estilo para el contador de salsas */
+    .salsa-counter {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background: #ffeb3b;
+      color: #1a0a2e;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: bold;
+      border: 2px solid #ff3d00;
+      z-index: 10;
+    }
+    
+    /* Controles para incrementar/decrementar - MEJORADOS */
+    .salsa-controls {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 5px;
+      background: rgba(0, 0, 0, 0.2);
+      padding: 5px;
+      border-radius: 4px;
+    }
+    
+    .salsa-control-btn {
+      background: rgba(255, 61, 0, 0.8);
+      border: 1px solid rgba(255, 61, 0, 1);
+      color: white;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-weight: bold;
+    }
+    
+    .salsa-control-btn:hover {
+      background: rgba(255, 61, 0, 1);
+      transform: scale(1.1);
+    }
+    
+    .salsa-control-btn:disabled {
+      background: rgba(255, 255, 255, 0.2);
+      color: rgba(255, 255, 255, 0.5);
+      cursor: not-allowed;
+      transform: scale(1);
+    }
+    
+    .salsa-count-display {
+      min-width: 24px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: bold;
+      color: #ffeb3b;
+    }
+    
+    /* Maki styles */
+    .maki-card {
+      border: 4px solid #4caf50;
+      background: rgba(26, 10, 46, 0.9);
+      padding: 15px;
+      box-shadow: 
+        0 0 0 4px #0a0517,
+        0 5px 10px rgba(0,0,0,0.5);
+      position: relative;
+    }
+    
+    .maki-card::before {
+      content: "";
+      position: absolute;
+      top: -4px;
+      left: -4px;
+      right: -4px;
+      bottom: -4px;
+      background: linear-gradient(45deg, #4caf50, #8bc34a);
+      z-index: -1;
+    }
+    
+    .maki-card h3 {
+      color: #8bc34a;
+      text-shadow: 2px 2px 0 #2e7d32;
+    }
+    
+    .maki-card .ingredient-option.selected img {
+      border-color: #8bc34a;
+      box-shadow: 0 0 10px #8bc34a;
+    }
+    
+    /* Price display */
+    .price-display {
+      background: rgba(26, 10, 46, 0.8);
+      border: 4px solid #4caf50;
+      padding: 10px;
+      margin: 15px 0;
+      text-align: center;
+      font-size: 12px;
+      color: #8bc34a;
+    }
+    
+    .price-summary {
+      background: rgba(26, 10, 46, 0.8);
+      border: 4px solid #ffeb3b;
+      padding: 15px;
+      margin: 15px 0;
+      font-size: 10px;
+      color: #ffeb3b;
+    }
+    
+    .price-summary h3 {
+      margin-top: 0;
+      font-size: 12px;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+    
+    .price-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 5px;
+      font-size: 9px;
+    }
+    
+    .price-total {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 2px solid #ffeb3b;
+      font-size: 11px;
+      font-weight: bold;
+    }
+    
+    /* Tooltip styles */
+    .tooltip {
+      position: relative;
+      display: inline-block;
+    }
+    
+    .tooltip .tooltiptext {
+      visibility: hidden;
+      width: 200px;
+      background-color: rgba(26, 10, 46, 0.95);
+      color: #fff;
+      text-align: center;
+      border-radius: 6px;
+      padding: 10px;
+      position: absolute;
+      z-index: 1;
+      bottom: 125%;
+      left: 50%;
+      margin-left: -100px;
+      opacity: 0;
+      transition: opacity 0.3s;
+      font-size: 9px;
+      border: 2px solid #ffeb3b;
+    }
+    
+    .tooltip:hover .tooltiptext {
+      visibility: visible;
+      opacity: 1;
+    }
+    
+    /* Papasito option styles */
+    .papasito-options {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+    
+    .papasito-option {
+      flex: 1;
+      background: rgba(26, 10, 46, 0.9);
+      border: 4px solid #4caf50;
+      padding: 15px;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-align: center;
+      position: relative;
+      min-height: 120px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    
+    .papasito-option:hover, .papasito-option:active {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 15px rgba(0,0,0,0.5);
+    }
+    
+    .papasito-option.selected {
+      background: rgba(42, 26, 78, 0.95);
+      border-color: #8bc34a;
+      box-shadow: 0 0 15px #8bc34a;
+    }
+    
+    .papasito-option h3 {
+      color: #8bc34a;
+      font-size: 12px;
+      margin-top: 0;
+      margin-bottom: 10px;
+    }
+    
+    .papasito-option p {
+      font-size: 9px;
+      line-height: 1.4;
+      margin: 5px 0;
+    }
+    
+    .papasito-option .price {
+      color: #4caf50;
+      font-size: 14px;
+      margin: 10px 0;
+    }
+    
+    /* Admin Login Section - OCULTO */
+    .admin-login {
+      display: none; /* Oculto por defecto */
+    }
+    
+    /* Admin Panel Styles - MEJORADO */
+    .admin-panel {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, #1a0a2e 0%, #2a1a4e 100%);
+      z-index: 2000;
+      overflow-y: auto;
+      padding: 20px;
+      width: 100%;
+      height: 100vh;
+      box-sizing: border-box;
+    }
+    
+    .admin-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 4px solid #9c27b0;
+      flex-wrap: wrap;
+    }
+    
+    .admin-header h1 {
+      color: #9c27b0;
+      font-size: 16px;
+      margin: 0;
+      text-shadow: 2px 2px 0 #6a1b9a;
+      word-break: break-word;
+      text-align: center;
+      flex: 1;
+    }
+    
+    .admin-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    
+    .admin-tab {
+      background: rgba(156, 39, 176, 0.2);
+      border: 3px solid #9c27b0;
+      padding: 10px 15px;
+      font-size: 9px;
+      cursor: pointer;
+      transition: all 0.3s;
+      color: #9c27b0;
+      position: relative;
+      overflow: hidden;
+      flex: 1;
+      min-width: 100px;
+      text-align: center;
+      box-sizing: border-box;
+    }
+    
+    .admin-tab::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s;
+    }
+    
+    .admin-tab:hover::before {
+      left: 100%;
+    }
+    
+    .admin-tab.active {
+      background: #9c27b0;
+      color: #fff;
+      transform: scale(1.05);
+      box-shadow: 0 4px 15px rgba(156, 39, 176, 0.4);
+    }
+    
+    .admin-tab:hover {
+      background: rgba(156, 39, 176, 0.4);
+      transform: translateY(-2px);
+    }
+    
+    .admin-tab.active:hover {
+      background: #7b1fa2;
+    }
+    
+    .admin-content {
+      background: rgba(26, 10, 46, 0.9);
+      border: 4px solid #9c27b0;
+      padding: 15px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+      width: 100%;
+      box-sizing: border-box;
+      overflow-x: auto;
+    }
+    
+    .promo-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    
+    .promo-tab {
+      background: rgba(255, 61, 0, 0.2);
+      border: 3px solid #ff3d00;
+      padding: 10px 15px;
+      font-size: 9px;
+      cursor: pointer;
+      transition: all 0.3s;
+      color: #ff3d00;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .promo-tab::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s;
+    }
+    
+    .promo-tab:hover::before {
+      left: 100%;
+    }
+    
+    .promo-tab.active {
+      background: #ff3d00;
+      color: #fff;
+      transform: scale(1.05);
+      box-shadow: 0 4px 15px rgba(255, 61, 0, 0.4);
+    }
+    
+    .promo-tab:hover {
+      background: rgba(255, 61, 0, 0.4);
+      transform: translateY(-2px);
+    }
+    
+    .promo-tab.active:hover {
+      background: #e63900;
+    }
+    
+    .admin-section {
+      margin-bottom: 40px;
+      padding: 20px;
+      background: rgba(42, 26, 78, 0.6);
+      border-radius: 8px;
+      border: 2px solid rgba(156, 39, 176, 0.3);
+    }
+    
+    .admin-section h3 {
+      color: #ffeb3b;
+      font-size: 16px;
+      margin-bottom: 20px;
+      border-bottom: 3px solid #ffeb3b;
+      padding-bottom: 10px;
+      text-shadow: 2px 2px 0 #ff9800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .admin-section h3::before {
+      content: '📝';
+      font-size: 20px;
+    }
+    
+    /* NUEVO: Estilos mejorados para ingredientes */
+    .ingredients-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 5px;
+      margin-bottom: 20px;
+      font-size: 9px;
+      table-layout: fixed;
+      overflow-wrap: break-word;
+      word-break: break-word;
+    }
+    
+    .ingredients-table th {
+      background: rgba(156, 39, 176, 0.3);
+      color: #ffeb3b;
+      padding: 8px 5px;
+      text-align: left;
+      font-size: 9px;
+      border: 2px solid #9c27b0;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    
+    .ingredients-table th:first-child {
+      border-radius: 8px 0 0 8px;
+    }
+    
+    .ingredients-table th:last-child {
+      border-radius: 0 8px 8px 0;
+    }
+    
+    .ingredients-table td {
+      background: rgba(42, 26, 78, 0.8);
+      padding: 8px 5px;
+      border: 2px solid rgba(156, 39, 176, 0.2);
+      font-size: 9px;
+      vertical-align: middle;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    
+    .ingredients-table td:first-child {
+      border-left: 2px solid #9c27b0;
+      border-radius: 8px 0 0 8px;
+    }
+    
+    .ingredients-table td:last-child {
+      border-right: 2px solid #9c27b0;
+      border-radius: 0 8px 8px 0;
+    }
+    
+    .ingredients-table tr:hover td {
+      background: rgba(156, 39, 176, 0.1);
+    }
+    
+    .ingredient-name-input, .price-input {
+      width: 100%;
+      padding: 5px;
+      font-size: 9px;
+      background: rgba(26, 10, 46, 0.9);
+      border: 2px solid rgba(255, 61, 0, 0.5);
+      color: #fff;
+      transition: all 0.3s;
+      font-family: 'Press Start 2P', cursive;
+      box-sizing: border-box;
+    }
+    
+    .ingredient-name-input:focus, .price-input:focus {
+      border-color: #ffeb3b;
+      box-shadow: 0 0 10px rgba(255, 235, 59, 0.3);
+      background: rgba(42, 26, 78, 0.95);
+    }
+    
+    .price-input-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    
+    .currency-symbol {
+      color: #4caf50;
+      font-weight: bold;
+      font-size: 12px;
+    }
+    
+    .status-badge {
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 8px;
+      font-weight: bold;
+      text-align: center;
+      min-width: 60px;
+    }
+    
+    .status-badge.active {
+      background: rgba(76, 175, 80, 0.3);
+      color: #4caf50;
+      border: 1px solid #4caf50;
+    }
+    
+    .status-badge.inactive {
+      background: rgba(244, 67, 54, 0.3);
+      color: #f44336;
+      border: 1px solid #f44336;
+    }
+    
+    .toggle-switch {
+      position: relative;
+      width: 50px;
+      height: 24px;
+      background: #ccc;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    
+    .toggle-switch.active {
+      background: #4caf50;
+    }
+    
+    .toggle-switch::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 20px;
+      height: 20px;
+      background: white;
+      border-radius: 50%;
+      transition: transform 0.3s;
+    }
+    
+    .toggle-switch.active::after {
+      transform: translateX(26px);
+    }
+    
+    .action-buttons {
+      display: flex;
+      gap: 5px;
+      justify-content: center;
+    }
+    
+    .mini-btn {
+      padding: 5px 8px;
+      font-size: 8px;
+      min-height: auto;
+      border-radius: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    
+    .add-ingredient-section {
+      background: rgba(76, 175, 80, 0.1);
+      border: 2px dashed #4caf50;
+      border-radius: 8px;
+      padding: 20px;
+      margin-top: 20px;
+    }
+    
+    .add-ingredient-form {
+      display: grid;
+      grid-template-columns: 2fr 1fr auto;
+      gap: 10px;
+      align-items: center;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    
+    .add-ingredient-form input {
+      padding: 8px;
+      font-size: 9px;
+      background: rgba(26, 10, 46, 0.9);
+      border: 2px solid rgba(76, 175, 80, 0.5);
+      color: #fff;
+      transition: all 0.3s;
+      font-family: 'Press Start 2P', cursive;
+      box-sizing: border-box;
+    }
+    
+    .add-ingredient-form input:focus {
+      border-color: #4caf50;
+      box-shadow: 0 0 10px rgba(76, 175, 80, 0.3);
+      background: rgba(42, 26, 78, 0.95);
+    }
+    
+    .price-editor {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 15px;
+      margin-bottom: 20px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    
+    .price-item {
+      background: rgba(42, 26, 78, 0.8);
+      border: 3px solid #4caf50;
+      padding: 15px;
+      border-radius: 8px;
+      transition: all 0.3s;
+      position: relative;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    
+    .price-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #4caf50, #8bc34a, #4caf50);
+      animation: shimmer 2s infinite;
+    }
+    
+    @keyframes shimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+    
+    .price-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(76, 175, 80, 0.3);
+      border-color: #8bc34a;
+    }
+    
+    .price-item label {
+      font-size: 10px;
+      margin-bottom: 10px;
+      color: #4caf50;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    
+    .price-item label::before {
+      content: '💰';
+      font-size: 16px;
+    }
+    
+    .price-item input {
+      width: 100%;
+      padding: 8px;
+      font-size: 10px;
+      background: rgba(26, 10, 46, 0.9);
+      border: 2px solid rgba(76, 175, 80, 0.5);
+      color: #fff;
+      transition: all 0.3s;
+      font-family: 'Press Start 2P', cursive;
+      box-sizing: border-box;
+    }
+    
+    .price-item input:focus {
+      border-color: #4caf50;
+      box-shadow: 0 0 10px rgba(76, 175, 80, 0.3);
+      background: rgba(42, 26, 78, 0.95);
+    }
+    
+    .price-input-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .price-input-group .currency {
+      font-size: 16px;
+      color: #4caf50;
+      font-weight: bold;
+    }
+    
+    .save-all-section {
+      text-align: center;
+      padding: 20px;
+      background: rgba(76, 175, 80, 0.1);
+      border-radius: 8px;
+      border: 2px solid #4caf50;
+      margin-top: 20px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    
+    .save-all-section h3 {
+      color: #4caf50;
+      font-size: 12px;
+      margin-bottom: 15px;
+    }
+    
+    #saveAllBtn {
+      max-width: 300px;
+      margin: 0 auto;
+      font-size: 10px;
+      padding: 15px;
+      background: linear-gradient(135deg, #4caf50, #45a049);
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    
+    #saveAllBtn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transition: left 0.5s;
+    }
+    
+    #saveAllBtn:hover::before {
+      left: 100%;
+    }
+    
+    .success-message {
+      background: rgba(76, 175, 80, 0.2);
+      border: 2px solid #4caf50;
+      color: #4caf50;
+      padding: 15px;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 10px;
+      margin-top: 20px;
+      animation: fadeIn 0.5s;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .help-text {
+      font-size: 10px;
+      color: #ffeb3b;
+      margin-top: 10px;
+      padding: 15px;
+      background: rgba(255, 235, 59, 0.1);
+      border-radius: 6px;
+      border-left: 3px solid #ffeb3b;
+      line-height: 1.4;
+    }
+    
+    .warning-text {
+      font-size: 10px;
+      color: #ff9800;
+      margin-top: 10px;
+      padding: 15px;
+      background: rgba(255, 152, 0, 0.1);
+      border-radius: 6px;
+      border-left: 3px solid #ff9800;
+      line-height: 1.4;
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      body {
+        padding: 5px;
+      }
+      
+      .container {
+        padding: 10px;
+      }
+      
+      h1 {
+        font-size: 14px;
+      }
+      
+      h2 {
+        font-size: 12px;
+      }
+      
+      .promo-selection {
+        flex-direction: column;
+        gap: 10px;
+      }
+      
+      .promo-card {
+        min-height: 150px;
+      }
+      
+      .papasito-options {
+        flex-direction: column;
+        gap: 10px;
+      }
+      
+      .character {
+        width: 30px;
+        height: 45px;
+      }
+      
+      .sun {
+        width: 50px;
+        height: 50px;
+        top: 20px;
+        right: 20px;
+      }
+      
+      button {
+        font-size: 10px;
+        padding: 12px 15px;
+        min-height: 45px;
+      }
+      
+      .ingredient-option img {
+        width: 45px;
+        height: 45px;
+      }
+      
+      .admin-login-form {
+        flex-direction: column;
+      }
+      
+      .admin-login-form > div {
+        min-width: auto;
+      }
+      
+      .admin-tabs {
+        justify-content: center;
+      }
+      
+      .admin-tab {
+        font-size: 9px;
+        padding: 10px 15px;
+      }
+      
+      .promo-tabs {
+        justify-content: center;
+      }
+      
+      .promo-tab {
+        font-size: 8px;
+        padding: 8px 12px;
+      }
+      
+      .ingredients-table {
+        font-size: 8px;
+      }
+      
+      .ingredients-table th,
+      .ingredients-table td {
+        padding: 5px 3px;
+        font-size: 8px;
+      }
+      
+      .add-ingredient-form {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      
+      .price-editor {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    @media (min-width: 769px) {
+      .configs-grid {
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      }
+    }
+
+    /* Media queries para mejor adaptabilidad del panel de administración */
+    @media (max-width: 768px) {
+      /* Ajustes generales del panel de administración */
+      .admin-panel {
+        padding: 10px;
+        overflow-x: hidden;
+      }
+      
+      .admin-header {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+      }
+      
+      .admin-header h1 {
+        font-size: 12px;
+        line-height: 1.4;
+      }
+      
+      /* Ajustes para las pestañas */
+      .admin-tabs {
+        gap: 5px;
+        margin-bottom: 15px;
+      }
+      
+      .admin-tab {
+        font-size: 8px;
+        padding: 8px 10px;
+        min-width: 80px;
+        text-align: center;
+      }
+      
+      .promo-tabs {
+        gap: 5px;
+        margin-bottom: 15px;
+      }
+      
+      .promo-tab {
+        font-size: 8px;
+        padding: 8px 10px;
+        min-width: 80px;
+        text-align: center;
+      }
+      
+      /* Mejoras para las tablas de ingredientes */
+      .ingredients-table {
+        font-size: 8px;
+        table-layout: auto;
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+      }
+      
+      .ingredients-table th {
+        padding: 6px 3px;
+        font-size: 8px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      
+      .ingredients-table td {
+        padding: 6px 3px;
+        font-size: 8px;
+        vertical-align: middle;
+      }
+      
+      /* Ajustes para los inputs en las tablas */
+      .ingredient-name-input, .price-input {
+        font-size: 8px;
+        padding: 4px;
+        width: 100%;
+        box-sizing: border-box;
+      }
+      
+      /* Mejoras para los botones de acción */
+      .action-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 3px;
+      }
+      
+      .mini-btn {
+        font-size: 7px;
+        padding: 4px 6px;
+        min-width: 30px;
+        height: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+      }
+      
+      /* Ajustes para los interruptores de estado */
+      .toggle-switch {
+        width: 40px;
+        height: 20px;
+        margin: 0 auto;
+      }
+      
+      .toggle-switch::after {
+        width: 16px;
+        height: 16px;
+        top: 2px;
+        left: 2px;
+      }
+      
+      .toggle-switch.active::after {
+        transform: translateX(20px);
+      }
+      
+      /* Mejoras para las secciones de administración */
+      .admin-section {
+        padding: 15px;
+        margin-bottom: 20px;
+      }
+      
+      .admin-section h3 {
+        font-size: 12px;
+        margin-bottom: 15px;
+        flex-direction: column;
+        text-align: center;
+        gap: 5px;
+      }
+      
+      /* Ajustes para el formulario de agregar ingredientes */
+      .add-ingredient-form {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      
+      .add-ingredient-form input {
+        padding: 8px;
+        font-size: 9px;
+      }
+      
+      /* Mejoras para el editor de precios */
+      .price-editor {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      
+      .price-item {
+        padding: 10px;
+      }
+      
+      .price-item label {
+        font-size: 9px;
+        margin-bottom: 8px;
+      }
+      
+      .price-item input {
+        font-size: 9px;
+        padding: 6px;
+      }
+      
+      /* Ajustes para la sección de guardar */
+      .save-all-section {
+        padding: 15px;
+        margin-top: 20px;
+      }
+      
+      .save-all-section h3 {
+        font-size: 10px;
+        margin-bottom: 10px;
+      }
+      
+      #saveAllBtn {
+        font-size: 9px;
+        padding: 12px;
+      }
+      
+      /* Mejoras para los mensajes de ayuda */
+      .help-text, .warning-text {
+        font-size: 9px;
+        padding: 10px;
+        margin-top: 8px;
+        line-height: 1.3;
+      }
+    }
+
+    /* Ajustes adicionales para pantallas muy pequeñas */
+    @media (max-width: 480px) {
+      .admin-header h1 {
+        font-size: 10px;
+      }
+      
+      .admin-tab {
+        font-size: 7px;
+        padding: 6px 8px;
+        min-width: 70px;
+      }
+      
+      .promo-tab {
+        font-size: 7px;
+        padding: 6px 8px;
+        min-width: 70px;
+      }
+      
+      .ingredients-table th, .ingredients-table td {
+        padding: 4px 2px;
+        font-size: 7px;
+      }
+      
+      .ingredient-name-input, .price-input {
+        font-size: 7px;
+        padding: 3px;
+      }
+      
+      .mini-btn {
+        font-size: 6px;
+        padding: 3px 5px;
+        min-width: 25px;
+        height: 25px;
+      }
+      
+      .toggle-switch {
+        width: 35px;
+        height: 18px;
+      }
+      
+      .toggle-switch::after {
+        width: 14px;
+        height: 14px;
+      }
+      
+      .toggle-switch.active::after {
+        transform: translateX(17px);
+      }
+      
+      .admin-section {
+        padding: 10px;
+      }
+      
+      .admin-section h3 {
+        font-size: 10px;
+      }
+      
+      .price-item {
+        padding: 8px;
+      }
+      
+      .price-item label {
+        font-size: 8px;
+      }
+      
+      .price-item input {
+        font-size: 8px;
+        padding: 5px;
+      }
+      
+      .add-ingredient-form input {
+        padding: 6px;
+        font-size: 8px;
+      }
+      
+      .help-text, .warning-text {
+        font-size: 8px;
+        padding: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Animated sky background -->
+  <div class="sky">
+    <div class="cloud cloud1"></div>
+    <div class="cloud cloud2"></div>
+    <div class="cloud cloud3"></div>
+    <div class="cloud cloud4"></div>
+    <div class="cloud cloud5"></div>
+  </div>
+  
+  <!-- Pixelated sun -->
+  <div class="sun"></div>
+  
+  <div class="container">
+    <h1 id="mainTitle">NAKEREBA NARIMASEN TSUKURIMASU<br>HAZ TU PEDIDO</h1>
+    
+    <!-- NUEVO: Indicador de Pasos -->
+    <div class="step-indicator">
+      <div class="step active" id="step1">1</div>
+      <div class="step" id="step2">2</div>
+      <div class="step" id="step3">3</div>
+      <div class="step" id="step4">4</div>
+    </div>
+    
+    <form id="orderForm" novalidate>
+      <!-- PASO 1: Selección de Promoción -->
+      <div class="section active" id="step1Section">
+        <h2>PASO 1: ELIGE TU PROMOCIÓN</h2>
+        <div class="promo-selection">
+          <div class="promo-card" id="promo1">
+            <h3>ARMA TU ROLL</h3>
+            <p>Elige la cantidad de piezas</p>
+            <p>10 piezas - $5.990</p>
+            <p>20 piezas - $7.990</p>
+            <p>30 piezas - $13.990</p>
+            <p>40 piezas - $16.990</p>
+            <p>50 piezas - $19.990</p>
+            <p>60 piezas - $24.990</p>
+            <p>70 piezas - $25.990</p>
+            <div class="tooltip">
+              <span class="info-icon">i</span>
+              <span class="tooltiptext">Cobro extra de $700 por cada envoltura, proteína o palta (relleno) repetida. Salmón como proteína: $1500. Frito queso: $1500. A partir del 2do roll frito: $500.</span>
+            </div>
+          </div>
+          
+          <div class="promo-card" id="promo2">
+            <h3>PROMO PAPASITO</h3>
+            <p>3 rolls + 2 makis</p>
+            <p class="price">$9.900</p>
+            <div class="tooltip">
+              <span class="info-icon">i</span>
+              <span class="tooltiptext">Envoltura Palta/Queso: $1000 c/u. Frito queso: $1500. Panko repetido: $700. Salmón como proteína: $2000. Pollo repetido: $500. Palta (relleno): $500 desde el segundo roll. A partir del 2do roll frito: $500. Salsas especiales con costo extra.</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- NUEVO: Botones de navegación -->
+        <div class="navigation-buttons">
+          <button type="button" id="prevStep1" class="nav-btn" disabled>ANTERIOR</button>
+          <button type="button" id="nextStep1" class="nav-btn next-btn" disabled>SIGUIENTE</button>
+        </div>
+      </div>
+
+      <!-- PASO 2: Datos del Cliente -->
+      <div class="section" id="step2Section">
+        <h2>PASO 2: COMPLETA TUS DATOS</h2>
+        <div class="pixel-border">
+          <label for="nombre">Nombre *</label>
+          <input type="text" id="nombre" name="nombre" required autocomplete="off"/>
+
+          <label for="direccion">Dirección o Retiro en local *</label>
+          <input type="text" id="direccion" name="direccion" required autocomplete="off"/>
+
+          <label for="pago">Forma de pago *</label>
+          <select id="pago" name="pago" required>
+            <option value="" disabled selected>Seleccione...</option>
+            <option value="transferencia">Transferencia</option>
+            <option value="efectivo">Efectivo</option>
+          </select>
+        </div>
+        
+        <!-- NUEVO: Botones de navegación -->
+        <div class="navigation-buttons">
+          <button type="button" id="prevStep2" class="nav-btn">ANTERIOR</button>
+          <button type="button" id="nextStep2" class="nav-btn next-btn" disabled>SIGUIENTE</button>
+        </div>
+      </div>
+
+      <!-- PASO 3: Configuración del Pedido -->
+      <div class="section" id="step3Section">
+        <!-- Promo 1: Arma tu roll -->
+        <div id="promo1Config" class="hidden">
+          <h2>PASO 3: PERSONALIZA TU "ARMA TU ROLL"</h2>
+          <div class="pixel-border">
+            <label for="piezas">Cantidad de piezas (múltiplo de 10) *</label>
+            <select id="piezas" name="piezas" required>
+              <option value="" disabled selected>Seleccione...</option>
+              <option value="10">10 piezas - $5.990</option>
+              <option value="20">20 piezas - $7.990</option>
+              <option value="30">30 piezas - $13.990</option>
+              <option value="40">40 piezas - $16.990</option>
+              <option value="50">50 piezas - $19.990</option>
+              <option value="60">60 piezas - $24.990</option>
+              <option value="70">70 piezas - $25.990</option>
+            </select>
+            <div id="error-piezas" class="error-message hidden">Selecciona una cantidad válida</div>
+
+            <div id="configsContainer" class="configs-grid"></div>
+            
+            <div id="priceSummary1" class="price-summary hidden">
+              <h3>RESUMEN DE PRECIO</h3>
+              <div id="priceDetails1"></div>
+              <div class="price-total">
+                <span>TOTAL:</span>
+                <span id="totalPrice1">$0</span>
+              </div>
+            </div>
+
+            <button type="button" id="btn-complete-config" disabled>FINALIZAR CONFIGURACIÓN</button>
+          </div>
+        </div>
+
+        <!-- Promo 2: Promo Papasito -->
+        <div id="promo2Config" class="hidden">
+          <h2>PASO 3: PERSONALIZA TU "PROMO PAPASITO"</h2>
+          <div class="pixel-border">
+            <div class="papasito-options">
+              <div class="papasito-option" id="papasitoBase">
+                <h3>ARMAR TUS ROLLS</h3>
+                <p>3 rolls + 2 makis</p>
+                <p class="price">$9.900</p>
+                <div class="tooltip">
+                  <span class="info-icon">i</span>
+                  <span class="tooltiptext">Envoltura Palta/Queso: $1000 c/u. Frito queso: $1500. Panko repetido: $700. Salmón como proteína: $2000. Pollo repetido: $500. Palta (relleno): $500 desde el segundo roll. A partir del 2do roll frito: $500. Salsas especiales con costo extra.</span>
+                </div>
+              </div>
+              
+              <div class="papasito-option" id="papasitoDia">
+                <h3>PAPASITO DEL DÍA</h3>
+                <p>Rolls del chef</p>
+                <p class="price">$9.900</p>
+                <div class="tooltip">
+                  <span class="info-icon">i</span>
+                  <span class="tooltiptext">Opción sorpresa del día. El chef prepara los rolls con ingredientes seleccionados. No requiere configuración.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div id="papasitoConfigArea" class="hidden">
+            <h3>ROLLS (3)</h3>
+            <div id="rollsContainer" class="configs-grid"></div>
+            
+            <h3>MAKIS (2)</h3>
+            <div id="makisContainer" class="configs-grid"></div>
+            
+            <div id="priceSummary2" class="price-summary hidden">
+              <h3>RESUMEN DE PRECIO</h3>
+              <div id="priceDetails2"></div>
+              <div class="price-total">
+                <span>TOTAL:</span>
+                <span id="totalPrice2">$0</span>
+              </div>
+            </div>
+            
+            <button type="button" id="btn-complete-papasito" disabled>FINALIZAR CONFIGURACIÓN</button>
+          </div>
+        </div>
+        
+        <!-- NUEVO: Botones de navegación -->
+        <div class="navigation-buttons">
+          <button type="button" id="prevStep3" class="nav-btn">ANTERIOR</button>
+          <button type="button" id="nextStep3" class="nav-btn next-btn" disabled>SIGUIENTE</button>
+        </div>
+      </div>
+
+      <!-- PASO 4: Extras y Envío -->
+      <div class="section" id="step4Section">
+        <h2>PASO 4: AGREGA EXTRAS Y ENVÍA TU PEDIDO</h2>
+        <div class="pixel-border">
+          <label for="palitos">Cantidad de palitos (0 a 4)</label>
+          <select name="palitos" id="palitos">
+            <option value="0" selected>0</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+          </select>
+
+          <label>Salsas (selecciona las disponibles)</label>
+          <div id="salsasContainer" class="salsa-options"></div>
+
+          <button type="button" id="btn-copy-whatsapp" disabled class="whatsapp-btn">ENVIAR PEDIDO POR WHATSAPP</button>
+        </div>
+        
+        <!-- NUEVO: Botones de navegación -->
+        <div class="navigation-buttons">
+          <button type="button" id="prevStep4" class="nav-btn">ANTERIOR</button>
+          <button type="button" id="nextStep4" class="nav-btn next-btn" disabled>FINALIZAR</button>
+        </div>
+      </div>
+    </form>
+    
+    <div class="character"></div>
+  </div>
+
+  <!-- Modal para finalizar configuración -->
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div id="modal-content">
+      <h2 id="modalTitle">¡CONFIGURACIÓN COMPLETA!</h2>
+      <p>Has terminado de personalizar tu pedido. Ahora elige tus salsas y palitos para finalizar.</p>
+      <button id="modal-close">CONTINUAR</button>
+    </div>
+  </div>
+
+  <!-- Modal para login de administrador -->
+  <div id="adminLoginModal" class="modal" role="dialog" aria-modal="true">
+    <div id="adminLoginModalContent">
+      <h2>🔐 ACCESO ADMINISTRADOR</h2>
+      <div class="admin-login-form">
+        <div>
+          <label for="adminUser">Usuario</label>
+          <input type="text" id="adminUser" placeholder="Usuario">
+        </div>
+        <div>
+          <label for="adminPass">Contraseña</label>
+          <input type="password" id="adminPass" placeholder="Contraseña">
+        </div>
+      </div>
+      <button type="button" id="adminLoginBtn" class="admin-btn">INGRESAR</button>
+      <button id="adminLoginCancelBtn" class="toggle-btn">CANCELAR</button>
+    </div>
+  </div>
+
+  <!-- Admin Panel -->
+  <div id="adminPanel" class="admin-panel hidden">
+    <div class="admin-header">
+      <h1>🎛️ PANEL DE ADMINISTRACIÓN</h1>
+      <button id="adminLogoutBtn" class="delete-btn">CERRAR SESIÓN</button>
+    </div>
+    
+    <div class="admin-tabs">
+      <div class="admin-tab active" data-tab="promos">🎯 PROMOCIONES</div>
+      <div class="admin-tab" data-tab="adicionales">🌶️ ADICIONALES</div>
+      <div class="admin-tab" data-tab="prices">💰 PRECIOS</div>
+    </div>
+    
+    <div class="admin-content">
+      <!-- Promos Tab -->
+      <div id="promosTab" class="tab-content">
+        <div class="promo-tabs">
+          <div class="promo-tab active" data-promo="promo1">🍣 ARMA TU ROLL</div>
+          <div class="promo-tab" data-promo="promo2">🍱 PROMO PAPASITO</div>
+        </div>
+        
+        <!-- Promo 1 Content -->
+        <div id="promo1Content" class="promo-content">
+          <div class="admin-section">
+            <h3>🌯️ ENVOLTURAS</h3>
+            <div class="help-text">
+              📝 <strong>NOMBRE:</strong> Editable directamente en el campo<br>
+              🔄 <strong>ESTADO:</strong> Interruptor para activar/desactivar<br>
+              💰 <strong>PRECIO:</strong> Costo adicional del ingrediente<br>
+              ➕ <strong>AGREGAR:</strong> Usa el formulario al final de la tabla
+            </div>
+            
+            <table class="ingredients-table">
+              <thead>
+                <tr>
+                  <th style="width: 40%">NOMBRE</th>
+                  <th style="width: 20%">ESTADO</th>
+                  <th style="width: 20%">PRECIO</th>
+                  <th style="width: 20%">ACCIONES</th>
+                </tr>
+              </thead>
+              <tbody id="promo1EnvolturasTableBody"></tbody>
+            </table>
+            
+            <div class="add-ingredient-section">
+              <h4 style="color: #4caf50; font-size: 12px; margin-bottom: 10px;">➕ AGREGAR NUEVA ENVOLTURA</h4>
+              <div class="add-ingredient-form">
+                <input type="text" id="promo1NewEnvoltura" placeholder="Escribe el nombre de la nueva envoltura">
+                <input type="number" id="promo1NewEnvolturaPrice" placeholder="Precio" min="0">
+                <button id="promo1AddEnvolturaBtn" class="save-btn mini-btn">AGREGAR</button>
+              </div>
+            </div>
+          </div>
+          
+          <div class="admin-section">
+            <h3>🥩 PROTEÍNAS</h3>
+            <div class="help-text">
+              📝 <strong>NOMBRE:</strong> Editable directamente en el campo<br>
+              🔄 <strong>ESTADO:</strong> Interruptor para activar/desactivar<br>
+              💰 <strong>PRECIO:</strong> Costo adicional del ingrediente<br>
+              ➕ <strong>AGREGAR:</strong> Usa el formulario al final de la tabla
+            </div>
+            
+            <table class="ingredients-table">
+              <thead>
+                <tr>
+                  <th style="width: 40%">NOMBRE</th>
+                  <th style="width: 20%">ESTADO</th>
+                  <th style="width: 20%">PRECIO</th>
+                  <th style="width: 20%">ACCIONES</th>
+                </tr>
+              </thead>
+              <tbody id="promo1ProteinasTableBody"></tbody>
+            </table>
+            
+            <div class="add-ingredient-section">
+              <h4 style="color: #4caf50; font-size: 12px; margin-bottom: 10px;">➕ AGREGAR NUEVA PROTEÍNA</h4>
+              <div class="add-ingredient-form">
+                <input type="text" id="promo1NewProteina" placeholder="Escribe el nombre de la nueva proteína">
+                <input type="number" id="promo1NewProteinaPrice" placeholder="Precio" min="0">
+                <button id="promo1AddProteinaBtn" class="save-btn mini-btn">AGREGAR</button>
+              </div>
+            </div>
+          </div>
+          
+          <div class="admin-section">
+            <h3>🥗️ RELLENOS</h3>
+            <div class="help-text">
+              📝 <strong>NOMBRE:</strong> Editable directamente en el campo<br>
+              🔄 <strong>ESTADO:</strong> Interruptor para activar/desactivar<br>
+              💰 <strong>PRECIO:</strong> Costo adicional del ingrediente<br>
+              ➕ <strong>AGREGAR:</strong> Usa el formulario al final de la tabla
+            </div>
+            
+            <table class="ingredients-table">
+              <thead>
+                <tr>
+                  <th style="width: 40%">NOMBRE</th>
+                  <th style="width: 20%">ESTADO</th>
+                  <th style="width: 20%">PRECIO</th>
+                  <th style="width: 20%">ACCIONES</th>
+                </tr>
+              </thead>
+              <tbody id="promo1RellenosTableBody"></tbody>
+            </table>
+            
+            <div class="add-ingredient-section">
+              <h4 style="color: #4caf50; font-size: 12px; margin-bottom: 10px;">➕ AGREGAR NUEVO RELLENO</h4>
+              <div class="add-ingredient-form">
+                <input type="text" id="promo1NewRelleno" placeholder="Escribe el nombre del nuevo relleno">
+                <input type="number" id="promo1NewRellenoPrice" placeholder="Precio" min="0">
+                <button id="promo1AddRellenoBtn" class="save-btn mini-btn">AGREGAR</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Promo 2 Content -->
+        <div id="promo2Content" class="promo-content hidden">
+          <div class="admin-section">
+            <h3>🌯️ ENVOLTURAS</h3>
+            <div class="help-text">
+              📝 <strong>NOMBRE:</strong> Editable directamente en el campo<br>
+              🔄 <strong>ESTADO:</strong> Interruptor para activar/desactivar<br>
+              💰 <strong>PRECIO:</strong> Costo adicional del ingrediente<br>
+              ➕ <strong>AGREGAR:</strong> Usa el formulario al final de la tabla
+            </div>
+            
+            <table class="ingredients-table">
+              <thead>
+                <tr>
+                  <th style="width: 40%">NOMBRE</th>
+                  <th style="width: 20%">ESTADO</th>
+                  <th style="width: 20%">PRECIO</th>
+                  <th style="width: 20%">ACCIONES</th>
+                </tr>
+              </thead>
+              <tbody id="promo2EnvolturasTableBody"></tbody>
+            </table>
+            
+            <div class="add-ingredient-section">
+              <h4 style="color: #4caf50; font-size: 12px; margin-bottom: 10px;">➕ AGREGAR NUEVA ENVOLTURA</h4>
+              <div class="add-ingredient-form">
+                <input type="text" id="promo2NewEnvoltura" placeholder="Escribe el nombre de la nueva envoltura">
+                <input type="number" id="promo2NewEnvolturaPrice" placeholder="Precio" min="0">
+                <button id="promo2AddEnvolturaBtn" class="save-btn mini-btn">AGREGAR</button>
+              </div>
+            </div>
+          </div>
+          
+          <div class="admin-section">
+            <h3>🥩 PROTEÍNAS</h3>
+            <div class="help-text">
+              📝 <strong>NOMBRE:</strong> Editable directamente en el campo<br>
+              🔄 <strong>ESTADO:</strong> Interruptor para activar/desactivar<br>
+              💰 <strong>PRECIO:</strong> Costo adicional del ingrediente<br>
+              ➕ <strong>AGREGAR:</strong> Usa el formulario al final de la tabla
+            </div>
+            
+            <table class="ingredients-table">
+              <thead>
+                <tr>
+                  <th style="width: 40%">NOMBRE</th>
+                  <th style="width: 20%">ESTADO</th>
+                  <th style="width: 20%">PRECIO</th>
+                  <th style="width: 20%">ACCIONES</th>
+                </tr>
+              </thead>
+              <tbody id="promo2ProteinasTableBody"></tbody>
+            </table>
+            
+            <div class="add-ingredient-section">
+              <h4 style="color: #4caf50; font-size: 12px; margin-bottom: 10px;">➕ AGREGAR NUEVA PROTEÍNA</h4>
+              <div class="add-ingredient-form">
+                <input type="text" id="promo2NewProteina" placeholder="Escribe el nombre de la nueva proteína">
+                <input type="number" id="promo2NewProteinaPrice" placeholder="Precio" min="0">
+                <button id="promo2AddProteinaBtn" class="save-btn mini-btn">AGREGAR</button>
+              </div>
+            </div>
+          </div>
+          
+          <div class="admin-section">
+            <h3>🥗️ RELLENOS</h3>
+            <div class="help-text">
+              📝 <strong>NOMBRE:</strong> Editable directamente en el campo<br>
+              🔄 <strong>ESTADO:</strong> Interruptor para activar/desactivar<br>
+              💰 <strong>PRECIO:</strong> Costo adicional del ingrediente<br>
+              ➕ <strong>AGREGAR:</strong> Usa el formulario al final de la tabla
+            </div>
+            
+            <table class="ingredients-table">
+              <thead>
+                <tr>
+                  <th style="width: 40%">NOMBRE</th>
+                  <th style="width: 20%">ESTADO</th>
+                  <th style="width: 20%">PRECIO</th>
+                  <th style="width: 20%">ACCIONES</th>
+                </tr>
+              </thead>
+              <tbody id="promo2RellenosTableBody"></tbody>
+            </table>
+            
+            <div class="add-ingredient-section">
+              <h4 style="color: #4caf50; font-size: 12px; margin-bottom: 10px;">➕ AGREGAR NUEVO RELLENO</h4>
+              <div class="add-ingredient-form">
+                <input type="text" id="promo2NewRelleno" placeholder="Escribe el nombre del nuevo relleno">
+                <input type="number" id="promo2NewRellenoPrice" placeholder="Precio" min="0">
+                <button id="promo2AddRellenoBtn" class="save-btn mini-btn">AGREGAR</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Adicionales Tab -->
+      <div id="adicionalesTab" class="tab-content hidden">
+        <div class="admin-section">
+          <h3>🌶️ SALSAS</h3>
+          <div class="help-text">
+            📝 <strong>NOMBRE:</strong> Editable directamente en el campo<br>
+            🔄 <strong>ESTADO:</strong> Interruptor para activar/desactivar<br>
+            💰 <strong>PRECIO:</strong> Costo adicional del ingrediente<br>
+            ➕ <strong>AGREGAR:</strong> Usa el formulario al final de la tabla
+          </div>
+          
+          <table class="ingredients-table">
+            <thead>
+              <tr>
+                <th style="width: 40%">NOMBRE</th>
+                <th style="width: 20%">ESTADO</th>
+                <th style="width: 20%">PRECIO</th>
+                <th style="width: 20%">ACCIONES</th>
+              </tr>
+            </thead>
+            <tbody id="salsasTableBody"></tbody>
+          </table>
+          
+          <div class="add-ingredient-section">
+            <h4 style="color: #4caf50; font-size: 12px; margin-bottom: 10px;">➕ AGREGAR NUEVA SALSA</h4>
+            <div class="add-ingredient-form">
+              <input type="text" id="newSalsa" placeholder="Escribe el nombre de la nueva salsa">
+              <input type="number" id="newSalsaPrice" placeholder="Precio" min="0">
+              <button id="addSalsaBtn" class="save-btn mini-btn">AGREGAR</button>
+            </div>
+          </div>
+        </div>
+        
+        <div class="admin-section">
+          <h3>🍽️ OTROS ADICIONALES</h3>
+          <div class="help-text">
+            📝 <strong>NOMBRE:</strong> Editable directamente en el campo<br>
+            🔄 <strong>ESTADO:</strong> Interruptor para activar/desactivar<br>
+            💰 <strong>PRECIO:</strong> Costo adicional del ingrediente<br>
+            ➕ <strong>AGREGAR:</strong> Usa el formulario al final de la tabla
+          </div>
+          
+          <table class="ingredients-table">
+            <thead>
+              <tr>
+                <th style="width: 40%">NOMBRE</th>
+                <th style="width: 20%">ESTADO</th>
+                <th style="width: 20%">PRECIO</th>
+                <th style="width: 20%">ACCIONES</th>
+              </tr>
+            </thead>
+            <tbody id="otrosTableBody"></tbody>
+          </table>
+          
+          <div class="add-ingredient-section">
+            <h4 style="color: #4caf50; font-size: 12px; margin-bottom: 10px;">➕ AGREGAR NUEVO ADICIONAL</h4>
+            <div class="add-ingredient-form">
+              <input type="text" id="newOtro" placeholder="Escribe el nombre del nuevo adicional">
+              <input type="number" id="newOtroPrice" placeholder="Precio" min="0">
+              <button id="addOtroBtn" class="save-btn mini-btn">AGREGAR</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Prices Tab -->
+      <div id="pricesTab" class="tab-content hidden">
+        <div class="admin-section">
+          <h3>💵 PRECIOS BASE - ARMA TU ROLL</h3>
+          <div class="help-text">
+            💡 <strong>EDITAR PRECIOS:</strong> Cambia los valores directamente en los campos<br>
+            💰 Los precios se actualizan automáticamente en el menú principal<br>
+            ⚠️ Los cambios se guardan al presionar el botón verde inferior
+          </div>
+          <div id="preciosBaseEditor" class="price-editor"></div>
+        </div>
+        
+        <div class="admin-section">
+          <h3>💸 CARGOS ADICIONALES - PROMO 1</h3>
+          <div class="help-text">
+            💡 <strong>EDITAR CARGOS:</strong> Modifica los valores directamente en los campos<br>
+            💰 Estos cargos se aplican por ingredientes repetidos o especiales<br>
+            ⚠️ Los cambios se guardan al presionar el botón verde inferior
+          </div>
+          <div id="preciosAdicionales1Editor" class="price-editor"></div>
+        </div>
+        
+        <div class="admin-section">
+          <h3>💸 CARGOS ADICIONALES - PROMO 2</h3>
+          <div class="help-text">
+            💡 <strong>EDITAR CARGOS:</strong> Modifica los valores directamente en los campos<br>
+            💰 Estos cargos se aplican en la "Promo Papasito"<br>
+            ⚠️ Los cambios se guardan al presionar el botón verde inferior
+          </div>
+          <div id="preciosAdicionales2Editor" class="price-editor"></div>
+        </div>
+        
+        <div class="admin-section">
+          <h3>🎯 CONFIGURACIÓN DE PROMOCIONES</h3>
+          <div class="help-text">
+            💡 <strong>EDITAR PROMO:</strong> Cambia el precio base de la Promo Papasito<br>
+            📱 <strong>EDITAR WHATSAPP:</strong> Modifica el número para recibir pedidos<br>
+            ⚠️ Los cambios se guardan al presionar el botón verde inferior
+          </div>
+          <div class="price-editor">
+            <div class="price-item">
+              <label>💰 Precio Promo Papasito</label>
+              <div class="price-input-group">
+                <span class="currency">$</span>
+                <input type="number" id="promoPapasitoPrice" placeholder="9900">
+              </div>
+            </div>
+            <div class="price-item">
+              <label>📱 WhatsApp Number</label>
+              <input type="text" id="whatsappNumber" placeholder="56950017586">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="save-all-section">
+      <h3>💾 GUARDAR CAMBIOS</h3>
+      <button id="saveAllBtn" class="save-btn">💾 GUARDAR TODOS LOS CAMBIOS</button>
+      <div id="successMessage" class="success-message hidden">
+        ✅ ¡Todos los cambios han sido guardados exitosamente!
+      </div>
+    </div>
+  </div>
+
+<script>
+  // Sistema de gestión de datos
+  class DataManager {
+    constructor() {
+      this.loadData();
+    }
+    
+    loadData() {
+      const savedData = localStorage.getItem('sushiData');
+      if (savedData) {
+        const data = JSON.parse(savedData);
+        
+        // Cargar datos para Promo 1
+        this.promo1 = {
+          envolturas: data.promo1?.envolturas || [
+            { name: 'Palta', active: true, price: 0 },
+            { name: 'Queso', active: true, price: 0 },
+            { name: 'Panko', active: true, price: 0 },
+            { name: 'Tempura', active: true, price: 0 },
+            { name: 'Nori', active: true, price: 0 },
+            { name: 'Nori frito', active: true, price: 0 },
+            { name: 'Frito orégano', active: true, price: 0 },
+            { name: 'Frito merkén', active: true, price: 0 },
+            { name: 'Frito queso', active: true, price: 1500 },
+            { name: 'Amapola', active: true, price: 0 },
+            { name: 'Sésamo', active: true, price: 0 },
+            { name: 'Coco', active: true, price: 0 },
+            { name: 'Merkén', active: true, price: 0 }
+          ],
+          proteinas: data.promo1?.proteinas || [
+            { name: 'Pollo teriyaki', active: true, price: 0 },
+            { name: 'Pollo furai', active: true, price: 0 },
+            { name: 'Champiñón tempura', active: true, price: 0 },
+            { name: 'Camarón cocido', active: true, price: 0 },
+            { name: 'Camarón tempura', active: true, price: 0 },
+            { name: 'Salmón', active: true, price: 1500 },
+            { name: 'Zucchini tempura', active: true, price: 0 }
+          ],
+          rellenos: data.promo1?.rellenos || [
+            { name: 'Queso crema', active: true, price: 0 },
+            { name: 'Palta', active: true, price: 0 },
+            { name: 'Pepino', active: true, price: 0 },
+            { name: 'Pimentón', active: true, price: 0 },
+            { name: 'Cebollín', active: true, price: 0 },
+            { name: 'Cebolla morada', active: true, price: 0 },
+            { name: 'Ciboulette', active: true, price: 0 },
+            { name: 'Palmito', active: true, price: 0 },
+            { name: 'Aceituna', active: true, price: 0 }
+          ]
+        };
+        
+        // Cargar datos para Promo 2
+        this.promo2 = {
+          envolturas: data.promo2?.envolturas || [
+            { name: 'Palta', active: true, price: 1000 },
+            { name: 'Queso', active: true, price: 1000 },
+            { name: 'Panko', active: true, price: 0 },
+            { name: 'Tempura', active: true, price: 0 },
+            { name: 'Nori', active: true, price: 0 },
+            { name: 'Nori frito', active: true, price: 0 },
+            { name: 'Frito orégano', active: true, price: 0 },
+            { name: 'Frito merkén', active: true, price: 0 },
+            { name: 'Frito queso', active: true, price: 1500 },
+            { name: 'Amapola', active: true, price: 0 },
+            { name: 'Sésamo', active: true, price: 0 },
+            { name: 'Coco', active: true, price: 0 },
+            { name: 'Merkén', active: true, price: 0 }
+          ],
+          proteinas: data.promo2?.proteinas || [
+            { name: 'Pollo teriyaki', active: true, price: 0 },
+            { name: 'Pollo furai', active: true, price: 0 },
+            { name: 'Champiñón tempura', active: true, price: 0 },
+            { name: 'Camarón cocido', active: true, price: 0 },
+            { name: 'Camarón tempura', active: true, price: 0 },
+            { name: 'Salmón', active: true, price: 2000 },
+            { name: 'Zucchini tempura', active: true, price: 0 }
+          ],
+          rellenos: data.promo2?.rellenos || [
+            { name: 'Queso crema', active: true, price: 0 },
+            { name: 'Palta', active: true, price: 500 },
+            { name: 'Pepino', active: true, price: 0 },
+            { name: 'Pimentón', active: true, price: 0 },
+            { name: 'Cebollín', active: true, price: 0 },
+            { name: 'Cebolla morada', active: true, price: 0 },
+            { name: 'Ciboulette', active: true, price: 0 },
+            { name: 'Palmito', active: true, price: 0 },
+            { name: 'Aceituna', active: true, price: 0 }
+          ]
+        };
+        
+        // Cargar adicionales
+        this.adicionales = {
+          salsas: data.adicionales?.salsas || [
+            { name: 'Soja', active: true, price: 0 },
+            { name: 'Unagui', active: true, price: 0 },
+            { name: 'Acevichada', active: true, price: 0 },
+            { name: 'Nueva acevichada', active: true, price: 0 },
+            { name: 'Spicy', active: true, price: 0 },
+            { name: 'Sweet spicy', active: true, price: 0 },
+            { name: 'Wasabi iniciantes', active: true, price: 0 },
+            { name: 'Wasabi soja', active: true, price: 0 }
+          ],
+          otros: data.adicionales?.otros || []
+        };
+        
+        this.preciosBase = data.preciosBase || {
+          10: 5990,
+          20: 7990,
+          30: 13990,
+          40: 16990,
+          50: 19990,
+          60: 24990,
+          70: 25990
+        };
+        
+        this.precioRepetidoPromo1 = data.precioRepetidoPromo1 || 700;
+        this.precioRollFritoAdicionalPromo1 = data.precioRollFritoAdicionalPromo1 || 500;
+        
+        this.precioPankoRepetidoPromo2 = data.precioPankoRepetidoPromo2 || 700;
+        this.precioPolloRepetidoPromo2 = data.precioPolloRepetidoPromo2 || 500;
+        this.precioPaltaRelleno = data.precioPaltaRelleno || 500;
+        this.precioRollFritoAdicionalPromo2 = data.precioRollFritoAdicionalPromo2 || 500;
+        
+        this.promoPapasitoPrice = data.promoPapasitoPrice || 9900;
+        this.whatsappNumber = data.whatsappNumber || '56950017586';
+      } else {
+        // Valores por defecto
+        this.promo1 = {
+          envolturas: [
+            { name: 'Palta', active: true, price: 0 },
+            { name: 'Queso', active: true, price: 0 },
+            { name: 'Panko', active: true, price: 0 },
+            { name: 'Tempura', active: true, price: 0 },
+            { name: 'Nori', active: true, price: 0 },
+            { name: 'Nori frito', active: true, price: 0 },
+            { name: 'Frito orégano', active: true, price: 0 },
+            { name: 'Frito merkén', active: true, price: 0 },
+            { name: 'Frito queso', active: true, price: 1500 },
+            { name: 'Amapola', active: true, price: 0 },
+            { name: 'Sésamo', active: true, price: 0 },
+            { name: 'Coco', active: true, price: 0 },
+            { name: 'Merkén', active: true, price: 0 }
+          ],
+          proteinas: [
+            { name: 'Pollo teriyaki', active: true, price: 0 },
+            { name: 'Pollo furai', active: true, price: 0 },
+            { name: 'Champiñón tempura', active: true, price: 0 },
+            { name: 'Camarón cocido', active: true, price: 0 },
+            { name: 'Camarón tempura', active: true, price: 0 },
+            { name: 'Salmón', active: true, price: 1500 },
+            { name: 'Zucchini tempura', active: true, price: 0 }
+          ],
+          rellenos: [
+            { name: 'Queso crema', active: true, price: 0 },
+            { name: 'Palta', active: true, price: 0 },
+            { name: 'Pepino', active: true, price: 0 },
+            { name: 'Pimentón', active: true, price: 0 },
+            { name: 'Cebollín', active: true, price: 0 },
+            { name: 'Cebolla morada', active: true, price: 0 },
+            { name: 'Ciboulette', active: true, price: 0 },
+            { name: 'Palmito', active: true, price: 0 },
+            { name: 'Aceituna', active: true, price: 0 }
+          ]
+        };
+        
+        this.promo2 = {
+          envolturas: [
+            { name: 'Palta', active: true, price: 1000 },
+            { name: 'Queso', active: true, price: 1000 },
+            { name: 'Panko', active: true, price: 0 },
+            { name: 'Tempura', active: true, price: 0 },
+            { name: 'Nori', active: true, price: 0 },
+            { name: 'Nori frito', active: true, price: 0 },
+            { name: 'Frito orégano', active: true, price: 0 },
+            { name: 'Frito merkén', active: true, price: 0 },
+            { name: 'Frito queso', active: true, price: 1500 },
+            { name: 'Amapola', active: true, price: 0 },
+            { name: 'Sésamo', active: true, price: 0 },
+            { name: 'Coco', active: true, price: 0 },
+            { name: 'Merkén', active: true, price: 0 }
+          ],
+          proteinas: [
+            { name: 'Pollo teriyaki', active: true, price: 0 },
+            { name: 'Pollo furai', active: true, price: 0 },
+            { name: 'Champiñón tempura', active: true, price: 0 },
+            { name: 'Camarón cocido', active: true, price: 0 },
+            { name: 'Camarón tempura', active: true, price: 0 },
+            { name: 'Salmón', active: true, price: 2000 },
+            { name: 'Zucchini tempura', active: true, price: 0 }
+          ],
+          rellenos: [
+            { name: 'Queso crema', active: true, price: 0 },
+            { name: 'Palta', active: true, price: 500 },
+            { name: 'Pepino', active: true, price: 0 },
+            { name: 'Pimentón', active: true, price: 0 },
+            { name: 'Cebollín', active: true, price: 0 },
+            { name: 'Cebolla morada', active: true, price: 0 },
+            { name: 'Ciboulette', active: true, price: 0 },
+            { name: 'Palmito', active: true, price: 0 },
+            { name: 'Aceituna', active: true, price: 0 }
+          ]
+        };
+        
+        this.adicionales = {
+          salsas: [
+            { name: 'Soja', active: true, price: 0 },
+            { name: 'Unagui', active: true, price: 0 },
+            { name: 'Acevichada', active: true, price: 0 },
+            { name: 'Nueva acevichada', active: true, price: 0 },
+            { name: 'Spicy', active: true, price: 0 },
+            { name: 'Sweet spicy', active: true, price: 0 },
+            { name: 'Wasabi iniciantes', active: true, price: 0 },
+            { name: 'Wasabi soja', active: true, price: 0 }
+          ],
+          otros: []
+        };
+        
+        this.preciosBase = {
+          10: 5990,
+          20: 7990,
+          30: 13990,
+          40: 16990,
+          50: 19990,
+          60: 24990,
+          70: 25990
+        };
+        
+        this.precioRepetidoPromo1 = 700;
+        this.precioRollFritoAdicionalPromo1 = 500;
+        
+        this.precioPankoRepetidoPromo2 = 700;
+        this.precioPolloRepetidoPromo2 = 500;
+        this.precioPaltaRelleno = 500;
+        this.precioRollFritoAdicionalPromo2 = 500;
+        
+        this.promoPapasitoPrice = 9900;
+        this.whatsappNumber = '56950017586';
+      }
+    }
+    
+    saveData() {
+      const data = {
+        promo1: this.promo1,
+        promo2: this.promo2,
+        adicionales: this.adicionales,
+        preciosBase: this.preciosBase,
+        precioRepetidoPromo1: this.precioRepetidoPromo1,
+        precioRollFritoAdicionalPromo1: this.precioRollFritoAdicionalPromo1,
+        precioPankoRepetidoPromo2: this.precioPankoRepetidoPromo2,
+        precioPolloRepetidoPromo2: this.precioPolloRepetidoPromo2,
+        precioPaltaRelleno: this.precioPaltaRelleno,
+        precioRollFritoAdicionalPromo2: this.precioRollFritoAdicionalPromo2,
+        promoPapasitoPrice: this.promoPapasitoPrice,
+        whatsappNumber: this.whatsappNumber
+      };
+      localStorage.setItem('sushiData', JSON.stringify(data));
+    }
+    
+    addIngredient(promo, category, ingredient, price = 0) {
+      const newIngredient = {
+        name: ingredient,
+        active: true,
+        price: price
+      };
+      
+      if (!this[promo][category].some(item => item.name === ingredient)) {
+        this[promo][category].push(newIngredient);
+        this.saveData();
+        return true;
+      }
+      return false;
+    }
+    
+    addAdicional(category, ingredient, price = 0) {
+      const newIngredient = {
+        name: ingredient,
+        active: true,
+        price: price
+      };
+      
+      if (!this.adicionales[category].some(item => item.name === ingredient)) {
+        this.adicionales[category].push(newIngredient);
+        this.saveData();
+        return true;
+      }
+      return false;
+    }
+    
+    updateIngredient(promo, category, index, field, value) {
+      if (this[promo][category][index]) {
+        this[promo][category][index][field] = value;
+        this.saveData();
+        return true;
+      }
+      return false;
+    }
+    
+    updateAdicional(category, index, field, value) {
+      if (this.adicionales[category][index]) {
+        this.adicionales[category][index][field] = value;
+        this.saveData();
+        return true;
+      }
+      return false;
+    }
+    
+    removeIngredient(promo, category, index) {
+      if (this[promo][category][index]) {
+        const name = this[promo][category][index].name;
+        this[promo][category].splice(index, 1);
+        this.saveData();
+        return name;
+      }
+      return null;
+    }
+    
+    removeAdicional(category, index) {
+      if (this.adicionales[category][index]) {
+        const name = this.adicionales[category][index].name;
+        this.adicionales[category].splice(index, 1);
+        this.saveData();
+        return name;
+      }
+      return null;
+    }
+    
+    getActiveIngredients(promo, category) {
+      return this[promo][category].filter(item => item.active);
+    }
+    
+    getActiveAdicionales(category) {
+      return this.adicionales[category].filter(item => item.active);
+    }
+    
+    getIngredientPrice(promo, category, name) {
+      const ingredient = this[promo][category].find(item => item.name === name);
+      return ingredient ? ingredient.price : 0;
+    }
+    
+    getAdicionalPrice(category, name) {
+      const ingredient = this.adicionales[category].find(item => item.name === name);
+      return ingredient ? ingredient.price : 0;
+    }
+  }
+
+  // Inicializar DataManager
+  const dataManager = new DataManager();
+
+  // URLs genéricas para imágenes
+  const imgBaseURL = 'https://dummyimage.com/40x40/00796b/fff&text=';
+
+  function getImageUrl(ingredient) {
+    return imgBaseURL + encodeURIComponent(ingredient.substring(0,3));
+  }
+
+  // Elementos del DOM
+  const form = document.getElementById('orderForm');
+  const piezasInput = document.getElementById('piezas');
+  const errorPiezas = document.getElementById('error-piezas');
+  const configsContainer = document.getElementById('configsContainer');
+  const rollsContainer = document.getElementById('rollsContainer');
+  const makisContainer = document.getElementById('makisContainer');
+  const salsasContainer = document.getElementById('salsasContainer');
+  const btnCompleteConfig = document.getElementById('btn-complete-config');
+  const btnCompletePapasito = document.getElementById('btn-complete-papasito');
+  const btnCopyWhatsApp = document.getElementById('btn-copy-whatsapp');
+  const modal = document.getElementById('modal');
+  const modalCloseBtn = document.getElementById('modal-close');
+  const promo1Card = document.getElementById('promo1');
+  const promo2Card = document.getElementById('promo2');
+  const promo1Config = document.getElementById('promo1Config');
+  const promo2Config = document.getElementById('promo2Config');
+  const priceSummary1 = document.getElementById('priceSummary1');
+  const priceSummary2 = document.getElementById('priceSummary2');
+  const priceDetails1 = document.getElementById('priceDetails1');
+  const priceDetails2 = document.getElementById('priceDetails2');
+  const totalPrice1 = document.getElementById('totalPrice1');
+  const totalPrice2 = document.getElementById('totalPrice2');
+  const papasitoBase = document.getElementById('papasitoBase');
+  const papasitoDia = document.getElementById('papasitoDia');
+  const papasitoConfigArea = document.getElementById('papasitoConfigArea');
+
+  // NUEVOS: Elementos para el control de pasos
+  const step1 = document.getElementById('step1');
+  const step2 = document.getElementById('step2');
+  const step3 = document.getElementById('step3');
+  const step4 = document.getElementById('step4');
+  const step1Section = document.getElementById('step1Section');
+  const step2Section = document.getElementById('step2Section');
+  const step3Section = document.getElementById('step3Section');
+  const step4Section = document.getElementById('step4Section');
+
+  // NUEVOS: Botones de navegación
+  const prevStep1 = document.getElementById('prevStep1');
+  const nextStep1 = document.getElementById('nextStep1');
+  const prevStep2 = document.getElementById('prevStep2');
+  const nextStep2 = document.getElementById('nextStep2');
+  const prevStep3 = document.getElementById('prevStep3');
+  const nextStep3 = document.getElementById('nextStep3');
+  const prevStep4 = document.getElementById('prevStep4');
+  const nextStep4 = document.getElementById('nextStep4');
+
+  // Admin elements
+  const mainTitle = document.getElementById('mainTitle');
+  const adminLoginModal = document.getElementById('adminLoginModal');
+  const adminLoginModalContent = document.getElementById('adminLoginModalContent');
+  const adminLoginBtn = document.getElementById('adminLoginBtn');
+  const adminLoginCancelBtn = document.getElementById('adminLoginCancelBtn');
+  const adminUser = document.getElementById('adminUser');
+  const adminPass = document.getElementById('adminPass');
+  const adminPanel = document.getElementById('adminPanel');
+  const adminLogoutBtn = document.getElementById('adminLogoutBtn');
+  const successMessage = document.getElementById('successMessage');
+
+  // Estado de la aplicación
+  let currentStep = 1;
+  let selectedPromo = null;
+  let configs = [];
+  let rolls = [];
+  let makis = [];
+  let selectedSalsas = {};
+  let papasitoMode = null;
+  let isAdminLoggedIn = false;
+  let currentPromoTab = 'promo1';
+
+  // NUEVO: Función para manejar eventos táctiles y clicks
+  function addInteractiveListeners(element, callback) {
+    element.addEventListener('touchstart', function(e) {
+      e.preventDefault();
+    }, { passive: false });
+    
+    element.addEventListener('touchend', function(e) {
+      e.preventDefault();
+      callback();
+    }, { passive: false });
+    
+    element.addEventListener('click', function(e) {
+      e.preventDefault();
+      callback();
+    });
+  }
+
+  // NUEVO: Función para actualizar la UI según el paso actual
+  function updateStepUI(step) {
+    // Actualizar indicadores
+    document.querySelectorAll('.step').forEach(el => el.classList.remove('active', 'completed'));
+    document.querySelectorAll('.section').forEach(el => el.classList.remove('active'));
+
+    for (let i = 1; i < step; i++) {
+      document.getElementById(`step${i}`).classList.add('completed');
+    }
+    document.getElementById(`step${step}`).classList.add('active');
+    document.getElementById(`step${step}Section`).classList.add('active');
+
+    // Actualizar botones de navegación
+    updateNavigationButtons(step);
+
+    // Scroll suave al paso actual
+    document.getElementById(`step${step}Section`).scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // NUEVO: Función para actualizar botones de navegación
+  function updateNavigationButtons(step) {
+    // Deshabilitar botón anterior en el primer paso
+    if (step === 1) {
+      prevStep1.disabled = true;
+    } else {
+      prevStep1.disabled = false;
+    }
+
+    // Deshabilitar botón siguiente en el último paso
+    if (step === 4) {
+      nextStep4.disabled = true;
+    } else {
+      nextStep4.disabled = false;
+    }
+
+    // Habilitar/deshabilitar botones según validaciones
+    if (step === 1) {
+      nextStep1.disabled = !selectedPromo;
+    } else if (step === 2) {
+      nextStep2.disabled = !validateCustomerData();
+    } else if (step === 3) {
+      if (selectedPromo === 1) {
+        nextStep3.disabled = !validateAllConfigs();
+      } else if (selectedPromo === 2) {
+        if (papasitoMode === 'dia') {
+          nextStep3.disabled = false;
+        } else {
+          nextStep3.disabled = !validateAllConfigs();
+        }
+      }
+    }
+  }
+
+  // NUEVO: Función para avanzar al siguiente paso
+  function goToNextStep() {
+    if (currentStep < 4) {
+      currentStep++;
+      updateStepUI(currentStep);
+    }
+  }
+
+  // NUEVO: Función para retroceder al paso anterior
+  function goToPrevStep() {
+    if (currentStep > 1) {
+      currentStep--;
+      updateStepUI(currentStep);
+    }
+  }
+
+  // NUEVO: Función para ir a un paso específico
+  function goToStep(step) {
+    if (step >= 1 && step <= 4) {
+      currentStep = step;
+      updateStepUI(currentStep);
+    }
+  }
+
+  // NUEVO: Acceso a admin con toque prolongado
+  let pressTimer;
+  mainTitle.addEventListener('mousedown', () => {
+    pressTimer = setTimeout(() => {
+      adminLoginModal.classList.add('show');
+    }, 2000); // 2 segundos de toque prolongado
+  });
+
+  mainTitle.addEventListener('mouseup', () => {
+    clearTimeout(pressTimer);
+  });
+
+  mainTitle.addEventListener('touchstart', (e) => {
+    pressTimer = setTimeout(() => {
+      e.preventDefault(); // Evitar que el zoom se active
+      adminLoginModal.classList.add('show');
+    }, 2000);
+  });
+
+  mainTitle.addEventListener('touchend', () => {
+    clearTimeout(pressTimer);
+  });
+
+  // Admin Login
+  addInteractiveListeners(adminLoginBtn, () => {
+    const user = adminUser.value.trim();
+    const pass = adminPass.value.trim();
+    
+    if (user === 'luis vicentini 76' && pass === 'nakerebanarimasentsukurimasu') {
+      isAdminLoggedIn = true;
+      adminPanel.classList.remove('hidden');
+      adminLoginModal.classList.remove('show');
+      adminUser.value = '';
+      adminPass.value = '';
+      loadAdminPanel();
+    } else {
+      alert('❌ Credenciales incorrectas. Por favor, verifica usuario y contraseña.');
+    }
+  });
+
+  // Admin Login Cancel
+  addInteractiveListeners(adminLoginCancelBtn, () => {
+    adminLoginModal.classList.remove('show');
+    adminUser.value = '';
+    adminPass.value = '';
+  });
+
+  // Admin Logout
+  addInteractiveListeners(adminLogoutBtn, () => {
+    isAdminLoggedIn = false;
+    adminPanel.classList.add('hidden');
+  });
+
+  // Load Admin Panel
+  function loadAdminPanel() {
+    loadPromosEditor();
+    loadAdicionalesEditor();
+    loadPricesEditor();
+  }
+
+  // Load Promos Editor
+  function loadPromosEditor() {
+    loadPromoIngredients('promo1');
+    loadPromoIngredients('promo2');
+  }
+
+  // Load ingredients for a specific promo
+  function loadPromoIngredients(promo) {
+    const envolturasTableBody = document.getElementById(`${promo}EnvolturasTableBody`);
+    envolturasTableBody.innerHTML = '';
+    dataManager[promo].envolturas.forEach((envoltura, index) => {
+      const row = createIngredientTableRow(promo, 'envolturas', envoltura, index);
+      envolturasTableBody.appendChild(row);
+    });
+
+    const proteinasTableBody = document.getElementById(`${promo}ProteinasTableBody`);
+    proteinasTableBody.innerHTML = '';
+    dataManager[promo].proteinas.forEach((proteina, index) => {
+      const row = createIngredientTableRow(promo, 'proteinas', proteina, index);
+      proteinasTableBody.appendChild(row);
+    });
+
+    const rellenosTableBody = document.getElementById(`${promo}RellenosTableBody`);
+    rellenosTableBody.innerHTML = '';
+    dataManager[promo].rellenos.forEach((relleno, index) => {
+      const row = createIngredientTableRow(promo, 'rellenos', relleno, index);
+      rellenosTableBody.appendChild(row);
+    });
+  }
+
+  // Load Adicionales Editor
+  function loadAdicionalesEditor() {
+    const salsasTableBody = document.getElementById('salsasTableBody');
+    salsasTableBody.innerHTML = '';
+    dataManager.adicionales.salsas.forEach((salsa, index) => {
+      const row = createAdicionalTableRow('salsas', salsa, index);
+      salsasTableBody.appendChild(row);
+    });
+
+    const otrosTableBody = document.getElementById('otrosTableBody');
+    otrosTableBody.innerHTML = '';
+    dataManager.adicionales.otros.forEach((otro, index) => {
+      const row = createAdicionalTableRow('otros', otro, index);
+      otrosTableBody.appendChild(row);
+    });
+  }
+
+  // Create Ingredient Table Row for Promos
+  function createIngredientTableRow(promo, category, ingredient, index) {
+    const row = document.createElement('tr');
+    
+    const nameCell = document.createElement('td');
+    const nameInput = document.createElement('input');
+    nameInput.type = 'text';
+    nameInput.className = 'ingredient-name-input';
+    nameInput.value = ingredient.name;
+    nameInput.placeholder = 'Nombre del ingrediente';
+    
+    nameInput.addEventListener('change', () => {
+      const newName = nameInput.value.trim();
+      if (newName && newName !== ingredient.name) {
+        if (dataManager.updateIngredient(promo, category, index, 'name', newName)) {
+          showNotification(`✅ "${ingredient.name}" renombrado a "${newName}"`);
+          updateMainApp();
+        } else {
+          alert('❌ El nombre ya existe. Por favor, elige otro nombre.');
+          nameInput.value = ingredient.name;
+        }
+      }
+    });
+    
+    nameCell.appendChild(nameInput);
+    row.appendChild(nameCell);
+    
+    const statusCell = document.createElement('td');
+    const statusBadge = document.createElement('div');
+    statusBadge.className = `status-badge ${ingredient.active ? 'active' : 'inactive'}`;
+    statusBadge.textContent = ingredient.active ? 'ACTIVO' : 'INACTIVO';
+    
+    const toggleSwitch = document.createElement('div');
+    toggleSwitch.className = `toggle-switch ${ingredient.active ? 'active' : ''}`;
+    
+    addInteractiveListeners(toggleSwitch, () => {
+      const newActive = !ingredient.active;
+      dataManager.updateIngredient(promo, category, index, 'active', newActive);
+      toggleSwitch.className = `toggle-switch ${newActive ? 'active' : ''}`;
+      statusBadge.className = `status-badge ${newActive ? 'active' : 'inactive'}`;
+      statusBadge.textContent = newActive ? 'ACTIVO' : 'INACTIVO';
+      showNotification(`${newActive ? '✅' : '❌'} "${ingredient.name}" ${newActive ? 'activado' : 'desactivado'}`);
+      updateMainApp();
+    });
+    
+    statusCell.appendChild(statusBadge);
+    statusCell.appendChild(toggleSwitch);
+    row.appendChild(statusCell);
+    
+    const priceCell = document.createElement('td');
+    const priceGroup = document.createElement('div');
+    priceGroup.className = 'price-input-group';
+    
+    const currencySymbol = document.createElement('span');
+    currencySymbol.className = 'currency-symbol';
+    currencySymbol.textContent = '$';
+    
+    const priceInput = document.createElement('input');
+    priceInput.type = 'number';
+    priceInput.className = 'price-input';
+    priceInput.value = ingredient.price;
+    priceInput.min = '0';
+    priceInput.placeholder = '0';
+    
+    priceInput.addEventListener('change', () => {
+      const newPrice = parseInt(priceInput.value) || 0;
+      dataManager.updateIngredient(promo, category, index, 'price', newPrice);
+      showNotification(`💰 Precio de "${ingredient.name}" actualizado a $${newPrice}`);
+      updateMainApp();
+    });
+    
+    priceGroup.appendChild(currencySymbol);
+    priceGroup.appendChild(priceInput);
+    priceCell.appendChild(priceGroup);
+    row.appendChild(priceCell);
+    
+    const actionsCell = document.createElement('td');
+    const actionsDiv = document.createElement('div');
+    actionsDiv.className = 'action-buttons';
+    
+    const deleteBtn = document.createElement('button');
+    deleteBtn.textContent = '🗑️';
+    deleteBtn.className = 'mini-btn delete-btn';
+    deleteBtn.title = 'Eliminar ingrediente';
+    
+    addInteractiveListeners(deleteBtn, () => {
+      if (confirm(`⚠️ ¿Estás seguro de eliminar "${ingredient.name}"?\n\nEsta acción no se puede deshacer.`)) {
+        const deletedName = dataManager.removeIngredient(promo, category, index);
+        if (deletedName) {
+          showNotification(`🗑️ "${deletedName}" eliminado correctamente`);
+          loadPromoIngredients(promo);
+          updateMainApp();
+        }
+      }
+    });
+    
+    actionsDiv.appendChild(deleteBtn);
+    actionsCell.appendChild(actionsDiv);
+    row.appendChild(actionsCell);
+    
+    return row;
+  }
+
+  // Create Adicional Table Row
+  function createAdicionalTableRow(category, ingredient, index) {
+    const row = document.createElement('tr');
+    
+    const nameCell = document.createElement('td');
+    const nameInput = document.createElement('input');
+    nameInput.type = 'text';
+    nameInput.className = 'ingredient-name-input';
+    nameInput.value = ingredient.name;
+    nameInput.placeholder = 'Nombre del adicional';
+    
+    nameInput.addEventListener('change', () => {
+      const newName = nameInput.value.trim();
+      if (newName && newName !== ingredient.name) {
+        if (dataManager.updateAdicional(category, index, 'name', newName)) {
+          showNotification(`✅ "${ingredient.name}" renombrado a "${newName}"`);
+          updateMainApp();
+        } else {
+          alert('❌ El nombre ya existe. Por favor, elige otro nombre.');
+          nameInput.value = ingredient.name;
+        }
+      }
+    });
+    
+    nameCell.appendChild(nameInput);
+    row.appendChild(nameCell);
+    
+    const statusCell = document.createElement('td');
+    const statusBadge = document.createElement('div');
+    statusBadge.className = `status-badge ${ingredient.active ? 'active' : 'inactive'}`;
+    statusBadge.textContent = ingredient.active ? 'ACTIVO' : 'INACTIVO';
+    
+    const toggleSwitch = document.createElement('div');
+    toggleSwitch.className = `toggle-switch ${ingredient.active ? 'active' : ''}`;
+    
+    addInteractiveListeners(toggleSwitch, () => {
+      const newActive = !ingredient.active;
+      dataManager.updateAdicional(category, index, 'active', newActive);
+      toggleSwitch.className = `toggle-switch ${newActive ? 'active' : ''}`;
+      statusBadge.className = `status-badge ${newActive ? 'active' : 'inactive'}`;
+      statusBadge.textContent = newActive ? 'ACTIVO' : 'INACTIVO';
+      showNotification(`${newActive ? '✅' : '❌'} "${ingredient.name}" ${newActive ? 'activado' : 'desactivado'}`);
+      updateMainApp();
+    });
+    
+    statusCell.appendChild(statusBadge);
+    statusCell.appendChild(toggleSwitch);
+    row.appendChild(statusCell);
+    
+    const priceCell = document.createElement('td');
+    const priceGroup = document.createElement('div');
+    priceGroup.className = 'price-input-group';
+    
+    const currencySymbol = document.createElement('span');
+    currencySymbol.className = 'currency-symbol';
+    currencySymbol.textContent = '$';
+    
+    const priceInput = document.createElement('input');
+    priceInput.type = 'number';
+    priceInput.className = 'price-input';
+    priceInput.value = ingredient.price;
+    priceInput.min = '0';
+    priceInput.placeholder = '0';
+    
+    priceInput.addEventListener('change', () => {
+      const newPrice = parseInt(priceInput.value) || 0;
+      dataManager.updateAdicional(category, index, 'price', newPrice);
+      showNotification(`💰 Precio de "${ingredient.name}" actualizado a $${newPrice}`);
+      updateMainApp();
+    });
+    
+    priceGroup.appendChild(currencySymbol);
+    priceGroup.appendChild(priceInput);
+    priceCell.appendChild(priceGroup);
+    row.appendChild(priceCell);
+    
+    const actionsCell = document.createElement('td');
+    const actionsDiv = document.createElement('div');
+    actionsDiv.className = 'action-buttons';
+    
+    const deleteBtn = document.createElement('button');
+    deleteBtn.textContent = '🗑️';
+    deleteBtn.className = 'mini-btn delete-btn';
+    deleteBtn.title = 'Eliminar adicional';
+    
+    addInteractiveListeners(deleteBtn, () => {
+      if (confirm(`⚠️ ¿Estás seguro de eliminar "${ingredient.name}"?\n\nEsta acción no se puede deshacer.`)) {
+        const deletedName = dataManager.removeAdicional(category, index);
+        if (deletedName) {
+          showNotification(`🗑️ "${deletedName}" eliminado correctamente`);
+          loadAdicionalesEditor();
+          updateMainApp();
+        }
+      }
+    });
+    
+    actionsDiv.appendChild(deleteBtn);
+    actionsCell.appendChild(actionsDiv);
+    row.appendChild(actionsCell);
+    
+    return row;
+  }
+
+  // Show notification
+  function showNotification(message) {
+    const notification = document.createElement('div');
+    notification.className = 'success-message';
+    notification.textContent = message;
+    notification.style.position = 'fixed';
+    notification.style.top = '20px';
+    notification.style.right = '20px';
+    notification.style.zIndex = '3000';
+    notification.style.maxWidth = '300px';
+    
+    document.body.appendChild(notification);
+    
+    setTimeout(() => {
+      notification.remove();
+    }, 3000);
+  }
+
+  // Load Prices Editor
+  function loadPricesEditor() {
+    const preciosBaseEditor = document.getElementById('preciosBaseEditor');
+    preciosBaseEditor.innerHTML = '';
+    Object.entries(dataManager.preciosBase).forEach(([piezas, precio]) => {
+      const item = document.createElement('div');
+      item.className = 'price-item';
+      
+      const label = document.createElement('label');
+      label.textContent = `${piezas} piezas`;
+      
+      const inputGroup = document.createElement('div');
+      inputGroup.className = 'price-input-group';
+      
+      const currency = document.createElement('span');
+      currency.className = 'currency';
+      currency.textContent = '$';
+      
+      const input = document.createElement('input');
+      input.type = 'number';
+      input.value = precio;
+      input.dataset.piezas = piezas;
+      input.placeholder = '0';
+      
+      input.addEventListener('change', () => {
+        const newPrice = parseInt(input.value) || 0;
+        dataManager.preciosBase[piezas] = newPrice;
+        showNotification(`💰 Precio actualizado: ${piezas} piezas = $${newPrice}`);
+      });
+      
+      inputGroup.appendChild(currency);
+      inputGroup.appendChild(input);
+      item.appendChild(label);
+      item.appendChild(inputGroup);
+      preciosBaseEditor.appendChild(item);
+    });
+
+    const preciosAdicionales1Editor = document.getElementById('preciosAdicionales1Editor');
+    preciosAdicionales1Editor.innerHTML = `
+      <div class="price-item">
+        <label>💸 Precio repetido</label>
+        <div class="price-input-group">
+          <span class="currency">$</span>
+          <input type="number" id="precioRepetidoPromo1" value="${dataManager.precioRepetidoPromo1}" placeholder="0">
+        </div>
+      </div>
+      <div class="price-item">
+        <label>🍥 Roll frito adicional</label>
+        <div class="price-input-group">
+          <span class="currency">$</span>
+          <input type="number" id="precioRollFritoAdicionalPromo1" value="${dataManager.precioRollFritoAdicionalPromo1}" placeholder="0">
+        </div>
+      </div>
+    `;
+
+    const preciosAdicionales2Editor = document.getElementById('preciosAdicionales2Editor');
+    preciosAdicionales2Editor.innerHTML = `
+      <div class="price-item">
+        <label>🍘 Panko repetido</label>
+        <div class="price-input-group">
+          <span class="currency">$</span>
+          <input type="number" id="precioPankoRepetidoPromo2" value="${dataManager.precioPankoRepetidoPromo2}" placeholder="0">
+        </div>
+      </div>
+      <div class="price-item">
+        <label>🍗 Pollo repetido</label>
+        <div class="price-input-group">
+          <span class="currency">$</span>
+          <input type="number" id="precioPolloRepetidoPromo2" value="${dataManager.precioPolloRepetidoPromo2}" placeholder="0">
+        </div>
+      </div>
+      <div class="price-item">
+        <label>🥑 Palta (relleno)</label>
+        <div class="price-input-group">
+          <span class="currency">$</span>
+          <input type="number" id="precioPaltaRelleno" value="${dataManager.precioPaltaRelleno}" placeholder="0">
+        </div>
+      </div>
+      <div class="price-item">
+        <label>🍥 Roll frito adicional</label>
+        <div class="price-input-group">
+          <span class="currency">$</span>
+          <input type="number" id="precioRollFritoAdicionalPromo2" value="${dataManager.precioRollFritoAdicionalPromo2}" placeholder="0">
+        </div>
+      </div>
+    `;
+
+    document.getElementById('promoPapasitoPrice').value = dataManager.promoPapasitoPrice;
+    document.getElementById('whatsappNumber').value = dataManager.whatsappNumber;
+  }
+
+  // Update Main App with new data
+  function updateMainApp() {
+    const piezasSelect = document.getElementById('piezas');
+    piezasSelect.innerHTML = '<option value="" disabled selected>Seleccione...</option>';
+    Object.entries(dataManager.preciosBase).forEach(([piezas, precio]) => {
+      const option = document.createElement('option');
+      option.value = piezas;
+      option.textContent = `${piezas} piezas - $${precio}`;
+      piezasSelect.appendChild(option);
+    });
+
+    papasitoBase.querySelector('.price').textContent = `$${dataManager.promoPapasitoPrice}`;
+    papasitoDia.querySelector('.price').textContent = `$${dataManager.promoPapasitoPrice}`;
+
+    if (selectedPromo === 1 && piezasInput.value) {
+      renderConfigs();
+    } else if (selectedPromo === 2 && papasitoMode === 'base') {
+      renderPapasitoConfig();
+    }
+  }
+
+  // Add ingredient buttons for promos
+  ['promo1', 'promo2'].forEach(promo => {
+    ['envolturas', 'proteinas', 'rellenos'].forEach(category => {
+      const addBtn = document.getElementById(`${promo}Add${category.charAt(0).toUpperCase() + category.slice(1, -1)}Btn`);
+      if (addBtn) {
+        addInteractiveListeners(addBtn, () => {
+          const nameInput = document.getElementById(`${promo}New${category.charAt(0).toUpperCase() + category.slice(1, -1)}`);
+          const priceInput = document.getElementById(`${promo}New${category.charAt(0).toUpperCase() + category.slice(1, -1)}Price`);
+          const name = nameInput.value.trim();
+          const price = parseInt(priceInput.value) || 0;
+          
+          if (name) {
+            if (dataManager.addIngredient(promo, category, name, price)) {
+              nameInput.value = '';
+              priceInput.value = '';
+              loadPromoIngredients(promo);
+              updateMainApp();
+              showNotification(`✅ ${category.charAt(0).toUpperCase() + category.slice(1)} "${name}" agregado exitosamente`);
+            } else {
+              alert(`❌ El ${category.slice(0, -1)} ya existe. Por favor, ingresa un nombre diferente.`);
+            }
+          } else {
+            alert(`❌ Por favor, ingresa un nombre para el ${category.slice(0, -1)}.`);
+          }
+        });
+      }
+    });
+  });
+
+  // Add adicional buttons
+  ['salsas', 'otros'].forEach(category => {
+    const addBtn = document.getElementById(`add${category.charAt(0).toUpperCase() + category.slice(1)}Btn`);
+    if (addBtn) {
+      addInteractiveListeners(addBtn, () => {
+        const nameInput = document.getElementById(`new${category.charAt(0).toUpperCase() + category.slice(1)}`);
+        const priceInput = document.getElementById(`new${category.charAt(0).toUpperCase() + category.slice(1)}Price`);
+        const name = nameInput.value.trim();
+        const price = parseInt(priceInput.value) || 0;
+        
+        if (name) {
+          if (dataManager.addAdicional(category, name, price)) {
+            nameInput.value = '';
+            priceInput.value = '';
+            loadAdicionalesEditor();
+            updateMainApp();
+            showNotification(`✅ ${category.charAt(0).toUpperCase() + category.slice(1)} "${name}" agregado exitosamente`);
+          } else {
+            alert(`❌ El ${category.slice(0, -1)} ya existe. Por favor, ingresa un nombre diferente.`);
+          }
+        } else {
+          alert(`❌ Por favor, ingresa un nombre para el ${category.slice(0, -1)}.`);
+        }
+      });
+    }
+  });
+
+  // Save all changes button
+  addInteractiveListeners(document.getElementById('saveAllBtn'), () => {
+    dataManager.precioRepetidoPromo1 = parseInt(document.getElementById('precioRepetidoPromo1').value) || 0;
+    dataManager.precioRollFritoAdicionalPromo1 = parseInt(document.getElementById('precioRollFritoAdicionalPromo1').value) || 0;
+    
+    dataManager.precioPankoRepetidoPromo2 = parseInt(document.getElementById('precioPankoRepetidoPromo2').value) || 0;
+    dataManager.precioPolloRepetidoPromo2 = parseInt(document.getElementById('precioPolloRepetidoPromo2').value) || 0;
+    dataManager.precioPaltaRelleno = parseInt(document.getElementById('precioPaltaRelleno').value) || 0;
+    dataManager.precioRollFritoAdicionalPromo2 = parseInt(document.getElementById('precioRollFritoAdicionalPromo2').value) || 0;
+    
+    dataManager.promoPapasitoPrice = parseInt(document.getElementById('promoPapasitoPrice').value) || 0;
+    dataManager.whatsappNumber = document.getElementById('whatsappNumber').value.trim();
+    
+    dataManager.saveData();
+    updateMainApp();
+    
+    successMessage.classList.remove('hidden');
+    setTimeout(() => {
+      successMessage.classList.add('hidden');
+    }, 3000);
+  });
+
+  // Tab switching for main admin tabs
+  document.querySelectorAll('.admin-tab').forEach(tab => {
+    addInteractiveListeners(tab, () => {
+      document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      
+      document.querySelectorAll('.tab-content').forEach(content => content.classList.add('hidden'));
+      document.getElementById(tab.dataset.tab + 'Tab').classList.remove('hidden');
+    });
+  });
+
+  // Tab switching for promo tabs
+  document.querySelectorAll('.promo-tab').forEach(tab => {
+    addInteractiveListeners(tab, () => {
+      document.querySelectorAll('.promo-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      currentPromoTab = tab.dataset.promo;
+      
+      document.querySelectorAll('.promo-content').forEach(content => content.classList.add('hidden'));
+      document.getElementById(currentPromoTab + 'Content').classList.remove('hidden');
+    });
+  });
+
+  // NUEVO: Manejo de selección de promoción
+  addInteractiveListeners(promo1Card, () => {
+    selectedPromo = 1;
+    promo1Card.classList.add('selected');
+    promo2Card.classList.remove('selected');
+    promo1Config.classList.remove('hidden');
+    promo2Config.classList.add('hidden');
+    resetForm();
+    updateNavigationButtons(1);
+  });
+
+  addInteractiveListeners(promo2Card, () => {
+    selectedPromo = 2;
+    promo2Card.classList.add('selected');
+    promo1Card.classList.remove('selected');
+    promo2Config.classList.remove('hidden');
+    promo1Config.classList.add('hidden');
+    resetForm();
+    updateNavigationButtons(1);
+  });
+
+  // NUEVO: Event listeners para botones de navegación
+  addInteractiveListeners(prevStep1, () => {
+    // No hay paso anterior al 1
+  });
+
+  addInteractiveListeners(nextStep1, () => {
+    if (selectedPromo) {
+      goToNextStep();
+    }
+  });
+
+  addInteractiveListeners(prevStep2, () => {
+    goToPrevStep();
+  });
+
+  addInteractiveListeners(nextStep2, () => {
+    if (validateCustomerData()) {
+      goToNextStep();
+    }
+  });
+
+  addInteractiveListeners(prevStep3, () => {
+    goToPrevStep();
+  });
+
+  addInteractiveListeners(nextStep3, () => {
+    if (selectedPromo === 1) {
+      if (validateAllConfigs()) {
+        goToNextStep();
+      }
+    } else if (selectedPromo === 2) {
+      if (papasitoMode === 'dia' || validateAllConfigs()) {
+        goToNextStep();
+      }
+    }
+  });
+
+  addInteractiveListeners(prevStep4, () => {
+    goToPrevStep();
+  });
+
+  addInteractiveListeners(nextStep4, () => {
+    // Este botón está deshabilitado, no hace nada
+  });
+
+  // NUEVO: Event listeners para indicadores de paso
+  [step1, step2, step3, step4].forEach((step, index) => {
+    addInteractiveListeners(step, () => {
+      const stepNumber = index + 1;
+      // Solo permitir ir a pasos completados o al actual
+      if (stepNumber <= currentStep || step.classList.contains('completed')) {
+        goToStep(stepNumber);
+      }
+    });
+  });
+
+  // NUEVO: Validación de datos del cliente para avanzar
+  const nombreInput = document.getElementById('nombre');
+  const direccionInput = document.getElementById('direccion');
+  const pagoInput = document.getElementById('pago');
+
+  function validateCustomerData() {
+    return nombreInput.value.trim() && 
+           direccionInput.value.trim() && 
+           pagoInput.value;
+  }
+
+  [nombreInput, direccionInput, pagoInput].forEach(input => {
+    input.addEventListener('change', () => {
+      updateNavigationButtons(2);
+    });
+  });
+
+  // Manejo de selección de opción Papasito
+  addInteractiveListeners(papasitoBase, () => {
+    papasitoMode = 'base';
+    papasitoBase.classList.add('selected');
+    papasitoDia.classList.remove('selected');
+    papasitoConfigArea.classList.remove('hidden');
+    renderPapasitoConfig();
+    updateNavigationButtons(3);
+  });
+
+  addInteractiveListeners(papasitoDia, () => {
+    papasitoMode = 'dia';
+    papasitoDia.classList.add('selected');
+    papasitoBase.classList.remove('selected');
+    papasitoConfigArea.classList.add('hidden');
+    renderSalsasOptions(); // Mostrar salsas directamente para Papasito del Día
+    updateNavigationButtons(3);
+  });
+
+  function resetForm() {
+    configs = [];
+    rolls = [];
+    makis = [];
+    selectedSalsas = {};
+    configsContainer.innerHTML = '';
+    rollsContainer.innerHTML = '';
+    makisContainer.innerHTML = '';
+    salsasContainer.innerHTML = '';
+    btnCompleteConfig.disabled = true;
+    btnCompletePapasito.disabled = true;
+    btnCopyWhatsApp.disabled = true;
+    priceSummary1.classList.add('hidden');
+    priceSummary2.classList.add('hidden');
+    papasitoConfigArea.classList.add('hidden');
+    papasitoBase.classList.remove('selected');
+    papasitoDia.classList.remove('selected');
+  }
+
+  // Función para crear tarjetas de configuración (Promo 1)
+  function createConfigCard(index) {
+    const card = document.createElement('div');
+    card.className = 'config-card';
+    card.dataset.index = index;
+
+    const title = document.createElement('h3');
+    title.textContent = `CONFIGURACIÓN ${index + 1}`;
+    card.appendChild(title);
+
+    // Envoltura
+    const envolturaGroup = document.createElement('div');
+    envolturaGroup.classList.add('option-group');
+    
+    const envolturaLabel = document.createElement('div');
+    envolturaLabel.className = 'option-group-label';
+    envolturaLabel.textContent = 'Envoltura';
+    envolturaGroup.appendChild(envolturaLabel);
+
+    const envolturaOptions = document.createElement('div');
+    envolturaOptions.className = 'ingredient-options';
+
+    const activeEnvolturas = dataManager.getActiveIngredients('promo1', 'envolturas');
+    activeEnvolturas.forEach(envoltura => {
+      const optionDiv = document.createElement('div');
+      optionDiv.className = 'ingredient-option';
+      
+      const img = document.createElement('img');
+      img.src = getImageUrl(envoltura.name);
+      img.alt = envoltura.name;
+      img.title = envoltura.name;
+      img.tabIndex = 0;
+      
+      const name = document.createElement('div');
+      name.className = 'ingredient-name';
+      name.textContent = envoltura.name;
+      
+      const price = document.createElement('div');
+      price.className = 'ingredient-price';
+      if (envoltura.price > 0) {
+        price.textContent = `+$${envoltura.price}`;
+      }
+      
+      optionDiv.appendChild(img);
+      optionDiv.appendChild(name);
+      optionDiv.appendChild(price);
+
+      addInteractiveListeners(img, () => {
+        envolturaOptions.querySelectorAll('.ingredient-option').forEach(i => i.classList.remove('selected'));
+        optionDiv.classList.add('selected');
+        
+        if (!configs[index]) configs[index] = {};
+        configs[index].Envoltura = envoltura.name;
+        
+        validateConfig(index);
+        toggleCompleteButton();
+        updatePriceSummary();
+        updateNavigationButtons(3);
+      });
+      
+      envolturaOptions.appendChild(optionDiv);
+    });
+    
+    envolturaGroup.appendChild(envolturaOptions);
+    card.appendChild(envolturaGroup);
+
+    // Proteína
+    const proteinaGroup = document.createElement('div');
+    proteinaGroup.classList.add('option-group');
+    
+    const proteinaLabel = document.createElement('div');
+    proteinaLabel.className = 'option-group-label';
+    proteinaLabel.textContent = 'Proteína';
+    proteinaGroup.appendChild(proteinaLabel);
+
+    const proteinaOptions = document.createElement('div');
+    proteinaOptions.className = 'ingredient-options';
+
+    const activeProteinas = dataManager.getActiveIngredients('promo1', 'proteinas');
+    activeProteinas.forEach(proteina => {
+      const optionDiv = document.createElement('div');
+      optionDiv.className = 'ingredient-option';
+      
+      const img = document.createElement('img');
+      img.src = getImageUrl(proteina.name);
+      img.alt = proteina.name;
+      img.title = proteina.name;
+      img.tabIndex = 0;
+      
+      const name = document.createElement('div');
+      name.className = 'ingredient-name';
+      name.textContent = proteina.name;
+      
+      const price = document.createElement('div');
+      price.className = 'ingredient-price';
+      if (proteina.price > 0) {
+        price.textContent = `+$${proteina.price}`;
+      }
+      
+      optionDiv.appendChild(img);
+      optionDiv.appendChild(name);
+      optionDiv.appendChild(price);
+
+      addInteractiveListeners(img, () => {
+        proteinaOptions.querySelectorAll('.ingredient-option').forEach(i => i.classList.remove('selected'));
+        optionDiv.classList.add('selected');
+        
+        if (!configs[index]) configs[index] = {};
+        configs[index].Proteína = proteina.name;
+        
+        validateConfig(index);
+        toggleCompleteButton();
+        updatePriceSummary();
+        updateNavigationButtons(3);
+      });
+      
+      proteinaOptions.appendChild(optionDiv);
+    });
+    
+    proteinaGroup.appendChild(proteinaOptions);
+    card.appendChild(proteinaGroup);
+
+    // Rellenos (2, no repetidos)
+    const rellenoContainer = document.createElement('div');
+    rellenoContainer.classList.add('option-group');
+    
+    const rellenoLabel = document.createElement('div');
+    rellenoLabel.className = 'option-group-label';
+    rellenoLabel.textContent = 'Rellenos (elige 2, no repetidos)';
+    rellenoContainer.appendChild(rellenoLabel);
+
+    const rellenoOptions = document.createElement('div');
+    rellenoOptions.className = 'ingredient-options';
+
+    const activeRellenos = dataManager.getActiveIngredients('promo1', 'rellenos');
+    activeRellenos.forEach(relleno => {
+      const optionDiv = document.createElement('div');
+      optionDiv.className = 'ingredient-option';
+      optionDiv.dataset.relleno = relleno.name;
+      
+      const img = document.createElement('img');
+      img.src = getImageUrl(relleno.name);
+      img.alt = relleno.name;
+      img.title = relleno.name;
+      img.tabIndex = 0;
+      
+      const name = document.createElement('div');
+      name.className = 'ingredient-name';
+      name.textContent = relleno.name;
+      
+      const price = document.createElement('div');
+      price.className = 'ingredient-price';
+      if (relleno.price > 0) {
+        price.textContent = `+$${relleno.price}`;
+      }
+      
+      optionDiv.appendChild(img);
+      optionDiv.appendChild(name);
+      optionDiv.appendChild(price);
+
+      addInteractiveListeners(img, () => {
+        if (!configs[index]) configs[index] = {};
+        if (!configs[index].rellenos) configs[index].rellenos = [];
+        
+        if (optionDiv.classList.contains('selected')) {
+          optionDiv.classList.remove('selected');
+          configs[index].rellenos = configs[index].rellenos.filter(r => r !== relleno.name);
+        } else {
+          if (configs[index].rellenos.length < 2) {
+            optionDiv.classList.add('selected');
+            configs[index].rellenos.push(relleno.name);
+          }
+        }
+        
+        updateRellenosEnabled(rellenoOptions, configs[index].rellenos);
+        validateConfig(index);
+        toggleCompleteButton();
+        updatePriceSummary();
+        updateNavigationButtons(3);
+      });
+      
+      rellenoOptions.appendChild(optionDiv);
+    });
+
+    rellenoContainer.appendChild(rellenoOptions);
+    card.appendChild(rellenoContainer);
+
+    const errorMsg = document.createElement('div');
+    errorMsg.className = 'error-message hidden';
+    errorMsg.textContent = 'Debe seleccionar 2 rellenos diferentes';
+    card.appendChild(errorMsg);
+
+    return card;
+  }
+
+  // Función para crear tarjetas de roll (Promo 2)
+  function createRollCard(index) {
+    const card = document.createElement('div');
+    card.className = 'config-card';
+    card.dataset.index = index;
+
+    const title = document.createElement('h3');
+    title.textContent = `ROLL ${index + 1}`;
+    card.appendChild(title);
+
+    // Envoltura
+    const envolturaGroup = document.createElement('div');
+    envolturaGroup.classList.add('option-group');
+    
+    const envolturaLabel = document.createElement('div');
+    envolturaLabel.className = 'option-group-label';
+    envolturaLabel.textContent = 'Envoltura';
+    envolturaGroup.appendChild(envolturaLabel);
+
+    const envolturaOptions = document.createElement('div');
+    envolturaOptions.className = 'ingredient-options';
+
+    const activeEnvolturas = dataManager.getActiveIngredients('promo2', 'envolturas');
+    activeEnvolturas.forEach(envoltura => {
+      const optionDiv = document.createElement('div');
+      optionDiv.className = 'ingredient-option';
+      
+      const img = document.createElement('img');
+      img.src = getImageUrl(envoltura.name);
+      img.alt = envoltura.name;
+      img.title = envoltura.name;
+      img.tabIndex = 0;
+      
+      const name = document.createElement('div');
+      name.className = 'ingredient-name';
+      name.textContent = envoltura.name;
+      
+      const price = document.createElement('div');
+      price.className = 'ingredient-price';
+      if (envoltura.price > 0) {
+        price.textContent = `+$${envoltura.price}`;
+      }
+      
+      optionDiv.appendChild(img);
+      optionDiv.appendChild(name);
+      optionDiv.appendChild(price);
+
+      addInteractiveListeners(img, () => {
+        envolturaOptions.querySelectorAll('.ingredient-option').forEach(i => i.classList.remove('selected'));
+        optionDiv.classList.add('selected');
+        
+        if (!rolls[index]) rolls[index] = {};
+        rolls[index].Envoltura = envoltura.name;
+        
+        validateRoll(index);
+        toggleCompleteButton();
+        updatePriceSummary();
+        updateNavigationButtons(3);
+      });
+      
+      envolturaOptions.appendChild(optionDiv);
+    });
+    
+    envolturaGroup.appendChild(envolturaOptions);
+    card.appendChild(envolturaGroup);
+
+    // Proteína
+    const proteinaGroup = document.createElement('div');
+    proteinaGroup.classList.add('option-group');
+    
+    const proteinaLabel = document.createElement('div');
+    proteinaLabel.className = 'option-group-label';
+    proteinaLabel.textContent = 'Proteína';
+    proteinaGroup.appendChild(proteinaLabel);
+
+    const proteinaOptions = document.createElement('div');
+    proteinaOptions.className = 'ingredient-options';
+
+    const activeProteinas = dataManager.getActiveIngredients('promo2', 'proteinas');
+    activeProteinas.forEach(proteina => {
+      const optionDiv = document.createElement('div');
+      optionDiv.className = 'ingredient-option';
+      
+      const img = document.createElement('img');
+      img.src = getImageUrl(proteina.name);
+      img.alt = proteina.name;
+      img.title = proteina.name;
+      img.tabIndex = 0;
+      
+      const name = document.createElement('div');
+      name.className = 'ingredient-name';
+      name.textContent = proteina.name;
+      
+      const price = document.createElement('div');
+      price.className = 'ingredient-price';
+      if (proteina.price > 0) {
+        price.textContent = `+$${proteina.price}`;
+      }
+      
+      optionDiv.appendChild(img);
+      optionDiv.appendChild(name);
+      optionDiv.appendChild(price);
+
+      addInteractiveListeners(img, () => {
+        proteinaOptions.querySelectorAll('.ingredient-option').forEach(i => i.classList.remove('selected'));
+        optionDiv.classList.add('selected');
+        
+        if (!rolls[index]) rolls[index] = {};
+        rolls[index].Proteína = proteina.name;
+        
+        validateRoll(index);
+        toggleCompleteButton();
+        updatePriceSummary();
+        updateNavigationButtons(3);
+      });
+      
+      proteinaOptions.appendChild(optionDiv);
+    });
+    
+    proteinaGroup.appendChild(proteinaOptions);
+    card.appendChild(proteinaGroup);
+
+    // Rellenos (2, no repetidos)
+    const rellenoContainer = document.createElement('div');
+    rellenoContainer.classList.add('option-group');
+    
+    const rellenoLabel = document.createElement('div');
+    rellenoLabel.className = 'option-group-label';
+    rellenoLabel.textContent = 'Rellenos (elige 2, no repetidos)';
+    rellenoContainer.appendChild(rellenoLabel);
+
+    const rellenoOptions = document.createElement('div');
+    rellenoOptions.className = 'ingredient-options';
+
+    const activeRellenos = dataManager.getActiveIngredients('promo2', 'rellenos');
+    activeRellenos.forEach(relleno => {
+      const optionDiv = document.createElement('div');
+      optionDiv.className = 'ingredient-option';
+      optionDiv.dataset.relleno = relleno.name;
+      
+      const img = document.createElement('img');
+      img.src = getImageUrl(relleno.name);
+      img.alt = relleno.name;
+      img.title = relleno.name;
+      img.tabIndex = 0;
+      
+      const name = document.createElement('div');
+      name.className = 'ingredient-name';
+      name.textContent = relleno.name;
+      
+      const price = document.createElement('div');
+      price.className = 'ingredient-price';
+      if (relleno.price > 0) {
+        price.textContent = `+$${relleno.price}`;
+      }
+      
+      optionDiv.appendChild(img);
+      optionDiv.appendChild(name);
+      optionDiv.appendChild(price);
+
+      addInteractiveListeners(img, () => {
+        if (!rolls[index]) rolls[index] = {};
+        if (!rolls[index].rellenos) rolls[index].rellenos = [];
+        
+        if (optionDiv.classList.contains('selected')) {
+          optionDiv.classList.remove('selected');
+          rolls[index].rellenos = rolls[index].rellenos.filter(r => r !== relleno.name);
+        } else {
+          if (rolls[index].rellenos.length < 2) {
+            optionDiv.classList.add('selected');
+            rolls[index].rellenos.push(relleno.name);
+          }
+        }
+        
+        updateRellenosEnabled(rellenoOptions, rolls[index].rellenos);
+        validateRoll(index);
+        toggleCompleteButton();
+        updatePriceSummary();
+        updateNavigationButtons(3);
+      });
+      
+      rellenoOptions.appendChild(optionDiv);
+    });
+
+    rellenoContainer.appendChild(rellenoOptions);
+    card.appendChild(rellenoContainer);
+
+    const errorMsg = document.createElement('div');
+    errorMsg.className = 'error-message hidden';
+    errorMsg.textContent = 'Debe seleccionar 2 rellenos diferentes';
+    card.appendChild(errorMsg);
+
+    return card;
+  }
+
+  // Función para crear tarjetas de maki (Promo 2)
+  function createMakiCard(index, envoltura) {
+    const card = document.createElement('div');
+    card.className = 'maki-card';
+    card.dataset.index = index;
+
+    const title = document.createElement('h3');
+    title.textContent = `MAKI ${index + 1} (${envoltura})`;
+    card.appendChild(title);
+
+    const rellenoContainer = document.createElement('div');
+    rellenoContainer.classList.add('option-group');
+    
+    const rellenoLabel = document.createElement('div');
+    rellenoLabel.className = 'option-group-label';
+    rellenoLabel.textContent = 'Rellenos (elige 2, no repetidos)';
+    rellenoContainer.appendChild(rellenoLabel);
+
+    const rellenoOptions = document.createElement('div');
+    rellenoOptions.className = 'ingredient-options';
+
+    const activeRellenos = dataManager.getActiveIngredients('promo2', 'rellenos');
+    activeRellenos.forEach(relleno => {
+      const optionDiv = document.createElement('div');
+      optionDiv.className = 'ingredient-option';
+      optionDiv.dataset.relleno = relleno.name;
+      
+      const img = document.createElement('img');
+      img.src = getImageUrl(relleno.name);
+      img.alt = relleno.name;
+      img.title = relleno.name;
+      img.tabIndex = 0;
+      
+      const name = document.createElement('div');
+      name.className = 'ingredient-name';
+      name.textContent = relleno.name;
+      
+      const price = document.createElement('div');
+      price.className = 'ingredient-price';
+      if (relleno.price > 0) {
+        price.textContent = `+$${relleno.price}`;
+      }
+      
+      optionDiv.appendChild(img);
+      optionDiv.appendChild(name);
+      optionDiv.appendChild(price);
+
+      addInteractiveListeners(img, () => {
+        if (!makis[index]) makis[index] = {};
+        if (!makis[index].rellenos) makis[index].rellenos = [];
+        
+        if (optionDiv.classList.contains('selected')) {
+          optionDiv.classList.remove('selected');
+          makis[index].rellenos = makis[index].rellenos.filter(r => r !== relleno.name);
+        } else {
+          if (makis[index].rellenos.length < 2) {
+            optionDiv.classList.add('selected');
+            makis[index].rellenos.push(relleno.name);
+          }
+        }
+        
+        updateRellenosEnabled(rellenoOptions, makis[index].rellenos);
+        validateMaki(index);
+        toggleCompleteButton();
+        updatePriceSummary();
+        updateNavigationButtons(3);
+      });
+      
+      rellenoOptions.appendChild(optionDiv);
+    });
+
+    rellenoContainer.appendChild(rellenoOptions);
+    card.appendChild(rellenoContainer);
+
+    const errorMsg = document.createElement('div');
+    errorMsg.className = 'error-message hidden';
+    errorMsg.textContent = 'Debe seleccionar 2 rellenos diferentes';
+    card.appendChild(errorMsg);
+
+    return card;
+  }
+
+  // Función para actualizar estado visual de rellenos
+  function updateRellenosEnabled(container, selectedRellenos) {
+    container.querySelectorAll('.ingredient-option').forEach(div => {
+      const rellenoName = div.dataset.relleno;
+      if (selectedRellenos.includes(rellenoName) && !div.classList.contains('selected')) {
+        div.style.opacity = '0.4';
+        div.style.pointerEvents = 'none';
+      } else {
+        div.style.opacity = '1';
+        div.style.pointerEvents = 'auto';
+      }
+    });
+  }
+
+  // Funciones de validación
+  function validateConfig(index) {
+    const card = configsContainer.querySelector(`.config-card[data-index="${index}"]`);
+    if (!card) return false;
+    
+    const errorMsg = card.querySelector('.error-message');
+    const config = configs[index];
+    
+    const isValid = config &&
+                   config.Envoltura &&
+                   config.Proteína &&
+                   config.rellenos &&
+                   Array.isArray(config.rellenos) &&
+                   config.rellenos.length === 2 &&
+                   (new Set(config.rellenos)).size === 2;
+    
+    if (errorMsg) {
+      if (isValid) {
+        errorMsg.classList.add('hidden');
+      } else {
+        errorMsg.classList.remove('hidden');
+      }
+    }
+    
+    return isValid;
+  }
+
+  function validateRoll(index) {
+    const card = rollsContainer.querySelector(`.config-card[data-index="${index}"]`);
+    if (!card) return false;
+    
+    const errorMsg = card.querySelector('.error-message');
+    const roll = rolls[index];
+    
+    const isValid = roll &&
+                   roll.Envoltura &&
+                   roll.Proteína &&
+                   roll.rellenos &&
+                   Array.isArray(roll.rellenos) &&
+                   roll.rellenos.length === 2 &&
+                   (new Set(roll.rellenos)).size === 2;
+    
+    if (errorMsg) {
+      if (isValid) {
+        errorMsg.classList.add('hidden');
+      } else {
+        errorMsg.classList.remove('hidden');
+      }
+    }
+    
+    return isValid;
+  }
+
+  function validateMaki(index) {
+    const card = makisContainer.querySelector(`.maki-card[data-index="${index}"]`);
+    if (!card) return false;
+    
+    const errorMsg = card.querySelector('.error-message');
+    const maki = makis[index];
+    
+    const isValid = maki &&
+                   maki.rellenos &&
+                   Array.isArray(maki.rellenos) &&
+                   maki.rellenos.length === 2 &&
+                   (new Set(maki.rellenos)).size === 2;
+    
+    if (errorMsg) {
+      if (isValid) {
+        errorMsg.classList.add('hidden');
+      } else {
+        errorMsg.classList.remove('hidden');
+      }
+    }
+    
+    return isValid;
+  }
+
+  function validateAllConfigs() {
+    if (selectedPromo === 1) {
+      const cantidad = parseInt(piezasInput.value, 10);
+      const configsCount = cantidad / 10;
+      if (configs.length !== configsCount) return false;
+      for(let i=0; i < configsCount; i++) {
+        if(!validateConfig(i)) return false;
+      }
+      return true;
+    } else if (selectedPromo === 2) {
+      if (papasitoMode === 'dia') {
+        return true;
+      }
+      
+      if (rolls.length !== 3 || makis.length !== 2) return false;
+      for(let i=0; i < 3; i++) {
+        if(!validateRoll(i)) return false;
+      }
+      for(let i=0; i < 2; i++) {
+        if(!validateMaki(i)) return false;
+      }
+      return true;
+    }
+    return false;
+  }
+
+  function toggleCompleteButton() {
+    if (selectedPromo === 1) {
+      btnCompleteConfig.disabled = !validateAllConfigs();
+    } else if (selectedPromo === 2) {
+      if (papasitoMode === 'dia') {
+        btnCompletePapasito.disabled = false;
+      } else {
+        btnCompletePapasito.disabled = !validateAllConfigs();
+      }
+    }
+  }
+
+  // Función para calcular precios y actualizar resumen
+  function updatePriceSummary() {
+    if (selectedPromo === 1) {
+      calculatePricePromo1();
+    } else if (selectedPromo === 2) {
+      calculatePricePromo2();
+    }
+  }
+
+  function calculatePricePromo1() {
+    const piezas = parseInt(piezasInput.value, 10);
+    if (!piezas || !validateAllConfigs()) {
+      priceSummary1.classList.add('hidden');
+      return;
+    }
+    
+    const basePrice = dataManager.preciosBase[piezas];
+    let extraCharges = 0;
+    const details = [];
+    
+    const envolturasCount = {};
+    configs.forEach(config => {
+      if (config.Envoltura) {
+        envolturasCount[config.Envoltura] = (envolturasCount[config.Envoltura] || 0) + 1;
+      }
+    });
+    
+    for (const [envoltura, count] of Object.entries(envolturasCount)) {
+      if (count > 1) {
+        const charge = (count - 1) * dataManager.precioRepetidoPromo1;
+        extraCharges += charge;
+        details.push(`${envoltura} repetida ${count - 1} vez: $${charge}`);
+      }
+    }
+    
+    const proteinasCount = {};
+    configs.forEach(config => {
+      if (config.Proteína) {
+        proteinasCount[config.Proteína] = (proteinasCount[config.Proteína] || 0) + 1;
+      }
+    });
+    
+    for (const [proteina, count] of Object.entries(proteinasCount)) {
+      if (count > 1) {
+        const charge = (count - 1) * dataManager.precioRepetidoPromo1;
+        extraCharges += charge;
+        details.push(`${proteina} repetida ${count - 1} vez: $${charge}`);
+      }
+    }
+    
+    let paltaRellenoCount = 0;
+    configs.forEach(config => {
+      if (config.rellenos && Array.isArray(config.rellenos)) {
+        paltaRellenoCount += config.rellenos.filter(r => r === 'Palta').length;
+      }
+    });
+    
+    if (paltaRellenoCount > 1) {
+      const charge = (paltaRellenoCount - 1) * dataManager.precioRepetidoPromo1;
+      extraCharges += charge;
+      details.push(`Palta (relleno) repetida ${paltaRellenoCount - 1} vez: $${charge}`);
+    }
+    
+    configs.forEach(config => {
+      if (config.Envoltura) {
+        const envPrice = dataManager.getIngredientPrice('promo1', 'envolturas', config.Envoltura);
+        if (envPrice > 0) {
+          extraCharges += envPrice;
+          details.push(`${config.Envoltura}: $${envPrice}`);
+        }
+      }
+      
+      if (config.Proteína) {
+        const protPrice = dataManager.getIngredientPrice('promo1', 'proteinas', config.Proteína);
+        if (protPrice > 0) {
+          extraCharges += protPrice;
+          details.push(`${config.Proteína}: $${protPrice}`);
+        }
+      }
+      
+      if (config.rellenos && Array.isArray(config.rellenos)) {
+        config.rellenos.forEach(relleno => {
+          const relPrice = dataManager.getIngredientPrice('promo1', 'rellenos', relleno);
+          if (relPrice > 0) {
+            extraCharges += relPrice;
+            details.push(`${relleno}: $${relPrice}`);
+          }
+        });
+      }
+    });
+    
+    let rollsFritosCount = 0;
+    configs.forEach(config => {
+      if (config.Envoltura && esEnvolturaFrita(config.Envoltura)) {
+        rollsFritosCount++;
+      }
+    });
+    
+    if (rollsFritosCount > 1) {
+      const charge = (rollsFritosCount - 1) * dataManager.precioRollFritoAdicionalPromo1;
+      extraCharges += charge;
+      details.push(`Rolls fritos adicionales: $${charge}`);
+    }
+    
+    priceDetails1.innerHTML = '';
+    
+    const baseItem = document.createElement('div');
+    baseItem.className = 'price-item';
+    baseItem.innerHTML = `<span>Precio base (${piezas} piezas):</span><span>$${basePrice}</span>`;
+    priceDetails1.appendChild(baseItem);
+    
+    details.forEach(detail => {
+      const item = document.createElement('div');
+      item.className = 'price-item';
+      item.innerHTML = `<span>${detail}:</span><span></span>`;
+      priceDetails1.appendChild(item);
+    });
+    
+    if (extraCharges > 0) {
+      const extraItem = document.createElement('div');
+      extraItem.className = 'price-item';
+      extraItem.innerHTML = `<span>Cargos extra:</span><span>$${extraCharges}</span>`;
+      priceDetails1.appendChild(extraItem);
+    }
+    
+    const total = basePrice + extraCharges;
+    totalPrice1.textContent = `$${total}`;
+    priceSummary1.classList.remove('hidden');
+  }
+
+  function calculatePricePromo2() {
+    if (papasitoMode === 'dia') {
+      priceDetails2.innerHTML = '';
+      
+      const baseItem = document.createElement('div');
+      baseItem.className = 'price-item';
+      baseItem.innerHTML = `<span>Precio base:</span><span>$${dataManager.promoPapasitoPrice}</span>`;
+      priceDetails2.appendChild(baseItem);
+      
+      let extraCharges = 0;
+      
+      Object.entries(selectedSalsas).forEach(([salsa, cantidad]) => {
+        if (cantidad > 0) {
+          const salsaPrice = dataManager.getAdicionalPrice('salsas', salsa);
+          if (salsaPrice > 0) {
+            const totalSalsaPrice = salsaPrice * cantidad;
+            extraCharges += totalSalsaPrice;
+            
+            const item = document.createElement('div');
+            item.className = 'price-item';
+            item.innerHTML = `<span>Salsa ${salsa} (${cantidad}):</span><span>$${totalSalsaPrice}</span>`;
+            priceDetails2.appendChild(item);
+          }
+        }
+      });
+      
+      if (extraCharges > 0) {
+        const extraItem = document.createElement('div');
+        extraItem.className = 'price-item';
+        extraItem.innerHTML = `<span>Cargos extra:</span><span>$${extraCharges}</span>`;
+        priceDetails2.appendChild(extraItem);
+      }
+      
+      const total = dataManager.promoPapasitoPrice + extraCharges;
+      totalPrice2.textContent = `$${total}`;
+      priceSummary2.classList.remove('hidden');
+      return;
+    }
+    
+    if (!validateAllConfigs()) {
+      priceSummary2.classList.add('hidden');
+      return;
+    }
+    
+    const basePrice = dataManager.promoPapasitoPrice;
+    let extraCharges = 0;
+    const details = [];
+    
+    rolls.forEach((roll, index) => {
+      if (roll.Envoltura) {
+        const envPrice = dataManager.getIngredientPrice('promo2', 'envolturas', roll.Envoltura);
+        if (envPrice > 0) {
+          extraCharges += envPrice;
+          details.push(`Roll ${index + 1} - ${roll.Envoltura}: $${envPrice}`);
+        }
+      }
+      
+      if (roll.Proteína) {
+        const protPrice = dataManager.getIngredientPrice('promo2', 'proteinas', roll.Proteína);
+        if (protPrice > 0) {
+          extraCharges += protPrice;
+          details.push(`Roll ${index + 1} - ${roll.Proteína}: $${protPrice}`);
+        }
+      }
+      
+      if (roll.rellenos && Array.isArray(roll.rellenos)) {
+        roll.rellenos.forEach(relleno => {
+          const relPrice = dataManager.getIngredientPrice('promo2', 'rellenos', relleno);
+          if (relPrice > 0) {
+            extraCharges += relPrice;
+            details.push(`Roll ${index + 1} - ${relleno}: $${relPrice}`);
+          }
+        });
+      }
+    });
+    
+    makis.forEach((maki, index) => {
+      if (maki.rellenos && Array.isArray(maki.rellenos)) {
+        maki.rellenos.forEach(relleno => {
+          const relPrice = dataManager.getIngredientPrice('promo2', 'rellenos', relleno);
+          if (relPrice > 0) {
+            extraCharges += relPrice;
+            details.push(`Maki ${index + 1} - ${relleno}: $${relPrice}`);
+          }
+        });
+      }
+    });
+    
+    const pankoCount = rolls.filter(roll => 
+      roll.Envoltura && (roll.Envoltura.includes('Panko') || roll.Envoltura.includes('frito'))
+    ).length;
+    
+    if (pankoCount > 1) {
+      const charge = (pankoCount - 1) * dataManager.precioPankoRepetidoPromo2;
+      extraCharges += charge;
+      details.push(`Panko repetido: $${charge}`);
+    }
+    
+    const polloTypes = ['Pollo teriyaki', 'Pollo furai'];
+    let polloCount = 0;
+    
+    rolls.forEach(roll => {
+      if (roll.Proteína && polloTypes.includes(roll.Proteína)) {
+        polloCount++;
+      }
+    });
+    
+    if (polloCount > 1) {
+      const charge = (polloCount - 1) * dataManager.precioPolloRepetidoPromo2;
+      extraCharges += charge;
+      details.push(`Pollo repetido: $${charge}`);
+    }
+    
+    let paltaCount = 0;
+    rolls.forEach(roll => {
+      if (roll.rellenos && roll.rellenos.includes('Palta')) {
+        paltaCount++;
+      }
+    });
+    
+    makis.forEach(maki => {
+      if (maki.rellenos && maki.rellenos.includes('Palta')) {
+        paltaCount++;
+      }
+    });
+    
+    if (paltaCount > 1) {
+      const charge = (paltaCount - 1) * dataManager.precioPaltaRelleno;
+      extraCharges += charge;
+      details.push(`Palta (relleno) desde 2°: $${charge}`);
+    }
+    
+    let rollsFritosCount = 0;
+    rolls.forEach(roll => {
+      if (roll.Envoltura && esEnvolturaFrita(roll.Envoltura)) {
+        rollsFritosCount++;
+      }
+    });
+    
+    if (rollsFritosCount > 1) {
+      const charge = (rollsFritosCount - 1) * dataManager.precioRollFritoAdicionalPromo2;
+      extraCharges += charge;
+      details.push(`Rolls fritos adicionales: $${charge}`);
+    }
+    
+    Object.entries(selectedSalsas).forEach(([salsa, cantidad]) => {
+      if (cantidad > 0) {
+        const salsaPrice = dataManager.getAdicionalPrice('salsas', salsa);
+        if (salsaPrice > 0) {
+          const totalSalsaPrice = salsaPrice * cantidad;
+          extraCharges += totalSalsaPrice;
+          details.push(`Salsa ${salsa} (${cantidad}): $${totalSalsaPrice}`);
+        }
+      }
+    });
+    
+    priceDetails2.innerHTML = '';
+    
+    const baseItem = document.createElement('div');
+    baseItem.className = 'price-item';
+    baseItem.innerHTML = `<span>Precio base:</span><span>$${basePrice}</span>`;
+    priceDetails2.appendChild(baseItem);
+    
+    details.forEach(detail => {
+      const item = document.createElement('div');
+      item.className = 'price-item';
+      item.innerHTML = `<span>${detail}:</span><span></span>`;
+      priceDetails2.appendChild(item);
+    });
+    
+    if (extraCharges > 0) {
+      const extraItem = document.createElement('div');
+      extraItem.className = 'price-item';
+      extraItem.innerHTML = `<span>Cargos extra:</span><span>$${extraCharges}</span>`;
+      priceDetails2.appendChild(extraItem);
+    }
+    
+    const total = basePrice + extraCharges;
+    totalPrice2.textContent = `$${total}`;
+    priceSummary2.classList.remove('hidden');
+  }
+
+  // Renderizar configuraciones para Promo 1
+  function renderConfigs() {
+    configs = [];
+    configsContainer.innerHTML = '';
+    btnCompleteConfig.disabled = true;
+    btnCopyWhatsApp.disabled = true;
+    priceSummary1.classList.add('hidden');
+
+    const value = piezasInput.value.trim();
+    const piezas = parseInt(value, 10);
+    if (!piezas || piezas < 10 || piezas % 10 !== 0) {
+      errorPiezas.classList.remove('hidden');
+      return;
+    }
+    errorPiezas.classList.add('hidden');
+
+    const configsCount = piezas / 10;
+    for (let i = 0; i < configsCount; i++) {
+      const card = createConfigCard(i);
+      configsContainer.appendChild(card);
+      configs[i] = {
+        Envoltura: null,
+        Proteína: null,
+        rellenos: []
+      };
+    }
+  }
+
+  // Renderizar configuraciones para Promo 2
+  function renderPapasitoConfig() {
+    rolls = [];
+    makis = [];
+    rollsContainer.innerHTML = '';
+    makisContainer.innerHTML = '';
+    btnCompletePapasito.disabled = true;
+    btnCopyWhatsApp.disabled = true;
+    priceSummary2.classList.add('hidden');
+
+    for (let i = 0; i < 3; i++) {
+      const card = createRollCard(i);
+      rollsContainer.appendChild(card);
+      rolls[i] = {
+        Envoltura: null,
+        Proteína: null,
+        rellenos: []
+      };
+    }
+
+    const makiNori = createMakiCard(0, 'Nori');
+    makisContainer.appendChild(makiNori);
+    makis[0] = {
+      rellenos: []
+    };
+
+    const makiPanko = createMakiCard(1, 'Panko');
+    makisContainer.appendChild(makiPanko);
+    makis[1] = {
+      rellenos: []
+    };
+  }
+
+  // FUNCIÓN CORREGIDA PARA CONTADORES DE SALSA
+  function renderSalsasOptions() {
+    salsasContainer.innerHTML = '';
+    selectedSalsas = {};
+    
+    let maxSalsas = 0;
+    let availableSalsas = [];
+    
+    if (selectedPromo === 1) {
+      const piezas = parseInt(piezasInput.value, 10);
+      maxSalsas = piezas / 10;
+      availableSalsas = dataManager.getActiveAdicionales('salsas');
+    } else if (selectedPromo === 2) {
+      maxSalsas = 3;
+      availableSalsas = dataManager.getActiveAdicionales('salsas');
+    }
+    
+    function getTotalSalsas() {
+      return Object.values(selectedSalsas).reduce((total, count) => total + count, 0);
+    }
+    
+    function updateWhatsAppButton() {
+      const totalSalsas = getTotalSalsas();
+      if (papasitoMode === 'dia') {
+        btnCopyWhatsApp.disabled = false;
+      } else {
+        btnCopyWhatsApp.disabled = totalSalsas !== maxSalsas;
+      }
+    }
+    
+    availableSalsas.forEach(salsa => {
+      selectedSalsas[salsa.name] = 0;
+      
+      const salsaOption = document.createElement('div');
+      salsaOption.className = 'salsa-option';
+      salsaOption.dataset.salsa = salsa.name;
+      
+      const name = document.createElement('div');
+      name.textContent = salsa.name;
+      salsaOption.appendChild(name);
+      
+      if (salsa.price > 0) {
+        const price = document.createElement('div');
+        price.className = 'salsa-price';
+        price.textContent = `+$${salsa.price}`;
+        salsaOption.appendChild(price);
+      }
+      
+      const salsaCounter = document.createElement('div');
+      salsaCounter.className = 'salsa-counter hidden';
+      salsaCounter.textContent = '0';
+      salsaOption.appendChild(salsaCounter);
+      
+      const salsaControls = document.createElement('div');
+      salsaControls.className = 'salsa-controls';
+      
+      const decrementBtn = document.createElement('button');
+      decrementBtn.className = 'salsa-control-btn';
+      decrementBtn.textContent = '-';
+      decrementBtn.disabled = true;
+      
+      const countDisplay = document.createElement('div');
+      countDisplay.className = 'salsa-count-display';
+      countDisplay.textContent = '0';
+      
+      const incrementBtn = document.createElement('button');
+      incrementBtn.className = 'salsa-control-btn';
+      incrementBtn.textContent = '+';
+      
+      function updateSalsaVisualState() {
+        const count = selectedSalsas[salsa.name];
+        countDisplay.textContent = count;
+        salsaCounter.textContent = count;
+        
+        if (count > 0) {
+          salsaOption.classList.add('selected');
+          salsaCounter.classList.remove('hidden');
+          decrementBtn.disabled = false;
+        } else {
+          salsaOption.classList.remove('selected');
+          salsaCounter.classList.add('hidden');
+          decrementBtn.disabled = true;
+        }
+        
+        const totalSalsas = getTotalSalsas();
+        incrementBtn.disabled = totalSalsas >= maxSalsas;
+        
+        updateWhatsAppButton();
+        updatePriceSummary();
+      }
+      
+      // CORRECCIÓN: Usar una función unificada para manejar eventos táctiles y clics
+      function handleSalsaControl(action) {
+        if (action === 'decrement') {
+          if (selectedSalsas[salsa.name] > 0) {
+            selectedSalsas[salsa.name]--;
+            updateSalsaVisualState();
+          }
+        } else if (action === 'increment') {
+          const totalSalsas = getTotalSalsas();
+          if (totalSalsas < maxSalsas) {
+            selectedSalsas[salsa.name]++;
+            updateSalsaVisualState();
+          }
+        }
+      }
+      
+      // CORRECCIÓN: Usar addInteractiveListeners para evitar doble conteo
+      addInteractiveListeners(decrementBtn, () => handleSalsaControl('decrement'));
+      addInteractiveListeners(incrementBtn, () => handleSalsaControl('increment'));
+      
+      salsaOption.addEventListener('click', (e) => {
+        if (e.target === decrementBtn || e.target === incrementBtn) {
+          return;
+        }
+        e.preventDefault();
+        const totalSalsas = getTotalSalsas();
+        if (totalSalsas < maxSalsas) {
+          selectedSalsas[salsa.name]++;
+          updateSalsaVisualState();
+        }
+      });
+      
+      salsaControls.appendChild(decrementBtn);
+      salsaControls.appendChild(countDisplay);
+      salsaControls.appendChild(incrementBtn);
+      salsaOption.appendChild(salsaControls);
+      
+      salsasContainer.appendChild(salsaOption);
+    });
+  }
+
+  // Función para determinar si una envoltura es frita
+  function esEnvolturaFrita(envoltura) {
+    return envoltura.toLowerCase().includes('frito') || 
+           envoltura.toLowerCase().includes('tempura') || 
+           envoltura.toLowerCase().includes('panko');
+  }
+
+  // Event listeners
+  piezasInput.addEventListener('change', renderConfigs);
+
+  addInteractiveListeners(btnCompleteConfig, () => {
+    if(validateAllConfigs()) {
+      modal.classList.add('show');
+    } else {
+      alert('Por favor, completa todas las configuraciones correctamente antes de continuar.');
+    }
+  });
+
+  addInteractiveListeners(btnCompletePapasito, () => {
+    if(validateAllConfigs()) {
+      modal.classList.add('show');
+    } else {
+      alert('Por favor, completa todas las configuraciones correctamente antes de continuar.');
+    }
+  });
+
+  addInteractiveListeners(modalCloseBtn, () => {
+    modal.classList.remove('show');
+    goToNextStep();
+    renderSalsasOptions();
+    document.querySelectorAll('.config-card img, .maki-card img').forEach(img => img.style.pointerEvents = 'none');
+  });
+
+  addInteractiveListeners(btnCopyWhatsApp, () => {
+    const nombre = form.nombre.value.trim() || '[No indicado]';
+    const direccion = form.direccion.value.trim() || '[No indicado]';
+    const pago = form.pago.value || '[No indicado]';
+    const palitos = form.palitos.value || '0';
+
+    let resumen = '';
+    
+    if (selectedPromo === 2 && papasitoMode === 'dia') {
+      resumen = 'sushi nakereba me envia el papasito del dia';
+    } else {
+      resumen = `NAKEREBA NARIMASEN TSUKURIMASU\nPEDIDO SUSHI\n`;
+      resumen += `Nombre: ${nombre}\n`;
+      resumen += `Dirección: ${direccion}\n`;
+      resumen += `Pago: ${pago}\n`;
+      
+      if (selectedPromo === 1) {
+        const piezas = piezasInput.value;
+        resumen += `Promoción: Arma tu roll\n`;
+        resumen += `Cantidad piezas: ${piezas}\n`;
+        resumen += `Configuraciones:\n`;
+        
+        const configsCount = piezas / 10;
+        for(let i=0; i<configsCount; i++){
+          const cfg = configs[i];
+          resumen += `  Config ${i+1}: Envoltura: ${cfg.Envoltura}, Proteína: ${cfg.Proteína}, Rellenos: ${cfg.rellenos ? cfg.rellenos.join(', ') : 'Ninguno'}\n`;
+        }
+        
+        const basePrice = dataManager.preciosBase[piezas];
+        resumen += `\nResumen de precios:\n`;
+        resumen += `Precio base: $${basePrice}\n`;
+        
+        const envolturasCount = {};
+        configs.forEach(config => {
+          if (config.Envoltura) {
+            envolturasCount[config.Envoltura] = (envolturasCount[config.Envoltura] || 0) + 1;
+          }
+        });
+        
+        for (const [envoltura, count] of Object.entries(envolturasCount)) {
+          if (count > 1) {
+            const charge = (count - 1) * dataManager.precioRepetidoPromo1;
+            resumen += `${envoltura} repetida: $${charge}\n`;
+          }
+        }
+        
+        const proteinasCount = {};
+        configs.forEach(config => {
+          if (config.Proteína) {
+            proteinasCount[config.Proteína] = (proteinasCount[config.Proteína] || 0) + 1;
+          }
+        });
+        
+        for (const [proteina, count] of Object.entries(proteinasCount)) {
+          if (count > 1) {
+            const charge = (count - 1) * dataManager.precioRepetidoPromo1;
+            resumen += `${proteina} repetida: $${charge}\n`;
+          }
+        }
+        
+        let paltaRellenoCount = 0;
+        configs.forEach(config => {
+          if (config.rellenos && Array.isArray(config.rellenos)) {
+            paltaRellenoCount += config.rellenos.filter(r => r === 'Palta').length;
+          }
+        });
+        
+        if (paltaRellenoCount > 1) {
+          const charge = (paltaRellenoCount - 1) * dataManager.precioRepetidoPromo1;
+          resumen += `Palta (relleno) repetida: $${charge}\n`;
+        }
+        
+        let rollsFritosCount = 0;
+        configs.forEach(config => {
+          if (config.Envoltura && esEnvolturaFrita(config.Envoltura)) {
+            rollsFritosCount++;
+          }
+        });
+        
+        if (rollsFritosCount > 1) {
+          const charge = (rollsFritosCount - 1) * dataManager.precioRollFritoAdicionalPromo1;
+          resumen += `Rolls fritos adicionales: $${charge}\n`;
+        }
+        
+        const total = parseInt(totalPrice1.textContent.replace('$', ''));
+        resumen += `TOTAL: $${total}\n`;
+        
+      } else if (selectedPromo === 2) {
+        resumen += `Promoción: Promo Papasito\n`;
+        resumen += `Rolls:\n`;
+        
+        for(let i=0; i<3; i++){
+          const roll = rolls[i];
+          resumen += `  Roll ${i+1}: Envoltura: ${roll.Envoltura}, Proteína: ${roll.Proteína}, Rellenos: ${roll.rellenos ? roll.rellenos.join(', ') : 'Ninguno'}\n`;
+        }
+        
+        resumen += `Makis:\n`;
+        resumen += `  Maki 1 (Nori): Rellenos: ${makis[0].rellenos ? makis[0].rellenos.join(', ') : 'Ninguno'}\n`;
+        resumen += `  Maki 2 (Panko): Rellenos: ${makis[1].rellenos ? makis[1].rellenos.join(', ') : 'Ninguno'}\n`;
+        
+        resumen += `\nResumen de precios:\n`;
+        resumen += `Precio base: $${dataManager.promoPapasitoPrice}\n`;
+        
+        rolls.forEach((roll, index) => {
+          if (roll.Envoltura) {
+            const envPrice = dataManager.getIngredientPrice('promo2', 'envolturas', roll.Envoltura);
+            if (envPrice > 0) {
+              resumen += `Roll ${index + 1} - ${roll.Envoltura}: $${envPrice}\n`;
+            }
+          }
+          
+          if (roll.Proteína) {
+            const protPrice = dataManager.getIngredientPrice('promo2', 'proteinas', roll.Proteína);
+            if (protPrice > 0) {
+              resumen += `Roll ${index + 1} - ${roll.Proteína}: $${protPrice}\n`;
+            }
+          }
+          
+          if (roll.rellenos && Array.isArray(roll.rellenos)) {
+            roll.rellenos.forEach(relleno => {
+              const relPrice = dataManager.getIngredientPrice('promo2', 'rellenos', relleno);
+              if (relPrice > 0) {
+                resumen += `Roll ${index + 1} - ${relleno}: $${relPrice}\n`;
+              }
+            });
+          }
+        });
+        
+        makis.forEach((maki, index) => {
+          if (maki.rellenos && Array.isArray(maki.rellenos)) {
+            maki.rellenos.forEach(relleno => {
+              const relPrice = dataManager.getIngredientPrice('promo2', 'rellenos', relleno);
+              if (relPrice > 0) {
+                resumen += `Maki ${index + 1} - ${relleno}: $${relPrice}\n`;
+              }
+            });
+          }
+        });
+        
+        const pankoCount = rolls.filter(roll => 
+          roll.Envoltura && (roll.Envoltura.includes('Panko') || roll.Envoltura.includes('frito'))
+        ).length;
+        
+        if (pankoCount > 1) {
+          const charge = (pankoCount - 1) * dataManager.precioPankoRepetidoPromo2;
+          resumen += `Panko repetido: $${charge}\n`;
+        }
+        
+        const polloTypes = ['Pollo teriyaki', 'Pollo furai'];
+        let polloCount = 0;
+        
+        rolls.forEach(roll => {
+          if (roll.Proteína && polloTypes.includes(roll.Proteína)) {
+            polloCount++;
+          }
+        });
+        
+        if (polloCount > 1) {
+          const charge = (polloCount - 1) * dataManager.precioPolloRepetidoPromo2;
+          resumen += `Pollo repetido: $${charge}\n`;
+        }
+        
+        let paltaCount = 0;
+        rolls.forEach(roll => {
+          if (roll.rellenos && roll.rellenos.includes('Palta')) {
+            paltaCount++;
+          }
+        });
+        
+        makis.forEach(maki => {
+          if (maki.rellenos && maki.rellenos.includes('Palta')) {
+            paltaCount++;
+          }
+        });
+        
+        if (paltaCount > 1) {
+          const charge = (paltaCount - 1) * dataManager.precioPaltaRelleno;
+          resumen += `Palta (relleno) desde 2°: $${charge}\n`;
+        }
+        
+        let rollsFritosCount = 0;
+        rolls.forEach(roll => {
+          if (roll.Envoltura && esEnvolturaFrita(roll.Envoltura)) {
+            rollsFritosCount++;
+          }
+        });
+        
+        if (rollsFritosCount > 1) {
+          const charge = (rollsFritosCount - 1) * dataManager.precioRollFritoAdicionalPromo2;
+          resumen += `Rolls fritos adicionales: $${charge}\n`;
+        }
+        
+        Object.entries(selectedSalsas).forEach(([salsa, cantidad]) => {
+          if (cantidad > 0) {
+            const salsaPrice = dataManager.getAdicionalPrice('salsas', salsa);
+            if (salsaPrice > 0) {
+              const totalSalsaPrice = salsaPrice * cantidad;
+              resumen += `Salsa ${salsa} (${cantidad}): $${totalSalsaPrice}\n`;
+            } else {
+              resumen += `Salsa ${salsa} (${cantidad})\n`;
+            }
+          }
+        });
+        
+        const total = parseInt(totalPrice2.textContent.replace('$', ''));
+        resumen += `TOTAL: $${total}\n`;
+      }
+      
+      resumen += `\nPalitos: ${palitos}\n`;
+      
+      const salsasList = [];
+      Object.entries(selectedSalsas).forEach(([salsa, cantidad]) => {
+        if (cantidad > 0) {
+          salsasList.push(`${salsa} (${cantidad})`);
+        }
+      });
+      
+      resumen += `Salsas: ${salsasList.length > 0 ? salsasList.join(', ') : 'Ninguna'}\n`;
+    }
+    
+    const phoneNumber = dataManager.whatsappNumber;
+    const message = encodeURIComponent(resumen);
+    const whatsappURL = `https://wa.me/${phoneNumber}?text=${message}`;
+    
+    window.open(whatsappURL, '_blank');
+  });
+
+  // Prevenir zoom en inputs en iOS
+  document.addEventListener('touchstart', function(e) {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') {
+      e.target.style.fontSize = '16px';
+    }
+  });
+
+  document.addEventListener('touchend', function(e) {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') {
+      setTimeout(() => {
+        e.target.style.fontSize = '';
+      }, 100);
+    }
+  });
+
+  // Inicializar la UI en el paso 1
+  updateStepUI(1);
+</script>
+</body>
+</html>
